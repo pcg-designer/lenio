@@ -464,7 +464,7 @@ textarea.input{min-height:var(--field-h-area);resize:vertical}
 body{padding-bottom:var(--action-bar-h)}
 .action-bar{position:fixed;z-index:var(--z-header);inset:auto 0 0;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:var(--sp-2xs);align-items:center;padding:var(--sp-2xs) var(--gutter);background:var(--c-surface);border-top:var(--bw) solid var(--c-border);transition:transform var(--dur-slide) var(--ease-out),visibility var(--dur-none) linear}
 .action-bar.is-hidden{visibility:hidden;transform:translateY(100%);transition:transform var(--dur-slide) var(--ease-out),visibility var(--dur-none) linear var(--dur-slide)}
-.action-link{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--bw);min-width:var(--tap-min);min-height:var(--tap-min);padding-inline:var(--sp-xs);font-size:var(--text-caption);font-weight:var(--fw-regular);color:var(--c-heading);text-decoration:none}
+.action-link{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--bw);min-width:var(--tap-min);min-height:var(--tap-min);padding-inline:var(--sp-xs);font-size:var(--text-caption);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--c-heading);text-decoration:none}
 .action-link .icon{width:var(--icon-md);height:var(--icon-md);color:var(--c-brand)}  /* site icon style: thin 1.5px line, brand blue on light (Praveen) */
 .action-quote{width:100%;font-weight:var(--fw-regular)}
 @media (min-width:48em){
@@ -605,14 +605,14 @@ html.lenis{scroll-behavior:auto}  /* Lenis moves the page itself: the CSS glide 
 }
 
 /* Back to top (Praveen, 5 Dec): navy circle, bottom right, above the phone action bar; shown by site.js after one screen */
-.to-top{position:fixed;z-index:var(--z-header);right:var(--to-top-gap);bottom:calc(var(--action-bar-h) + var(--to-top-gap));display:grid;place-items:center;width:var(--tap-min);height:var(--tap-min);padding:0;border:0;border-radius:50%;background:var(--c-brand-deep);color:var(--c-on-dark);box-shadow:var(--shadow-md);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(var(--sp-2xs));transition:opacity var(--dur-slide) var(--ease-out),transform var(--dur-slide) var(--ease-out),background var(--dur-fast) var(--ease),visibility var(--dur-none) linear var(--dur-slide)}
+.to-top{position:fixed;z-index:var(--z-header);right:var(--to-top-gap-phone);bottom:calc(var(--action-bar-h) + var(--to-top-gap-phone));display:grid;place-items:center;width:var(--tap-min);height:var(--tap-min);padding:0;border:0;border-radius:50%;background:var(--c-brand-deep);color:var(--c-on-dark);box-shadow:var(--shadow-md);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(var(--sp-2xs));transition:opacity var(--dur-slide) var(--ease-out),transform var(--dur-slide) var(--ease-out),background var(--dur-fast) var(--ease),visibility var(--dur-none) linear var(--dur-slide)}
 .to-top.is-shown{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-slide) var(--ease-out),transform var(--dur-slide) var(--ease-out),background var(--dur-fast) var(--ease),visibility var(--dur-none) linear}
 .to-top:hover{background:var(--c-accent)}
 .to-top:active{transform:scale(.97)}  /* same press as .btn */
 .to-top .icon{width:var(--icon-md);height:var(--icon-md)}
-.action-bar.is-hidden ~ .to-top{bottom:var(--to-top-gap)}  /* bar out of the way: sit in the corner */
+.action-bar.is-hidden ~ .to-top{bottom:var(--to-top-gap-phone)}  /* bar out of the way: sit in the corner */
 @media (min-width:64em){
-  .to-top,.action-bar.is-hidden ~ .to-top{bottom:var(--to-top-gap)}
+  .to-top,.action-bar.is-hidden ~ .to-top{right:var(--to-top-gap);bottom:var(--to-top-gap)}
 }
 
 /* Hero on load (Praveen, 5 Dec): the heading, intro and buttons rise in 100ms apart; each photo fades in once it has

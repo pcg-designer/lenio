@@ -293,6 +293,7 @@
   --hero-step:100ms;                          /* hero heading, intro, buttons: 100ms apart */                          /* set per part by site.js for the stagger (80ms apart) */
   --reveal-x:1.5rem;
   --to-top-gap:1.5rem;                        /* back to top: 24px from the right and bottom (Praveen asked 25; size rule: even px) */                          /* two-column sections from 64em: left half from the left, right half from the right */
+  --to-top-gap-phone:1.125rem;                 /* back to top on phones and tablets: 18px from the right and bottom (Praveen, 5 Dec 2026) */
   --dur-rise:0.9s;                            /* hero tiles rise into place once, on page load */
   --stagger:70ms;                             /* gap between each hero column starting to rise */
   --rise:2.5rem;                              /* how far the hero tiles travel up */
