@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 93" role="img" aria-labelledby="t">
+  <title id="t">Lenio Group</title>
+  <g fill="#17485F">
+    <path d="M3 1h91v91H3z"/>
+    <path d="M120 11h12v60h33v11h-45z"/>
+    <path d="M176 11h45v12h-45zM176 40h37v12h-25v19h33v11h-45z"/>
+    <path d="M232 11l56 54.5V82h-1.5L244 40v42h-12z"/>
+    <path d="M303 11h12v71h-12z"/>
+    <path d="M354 11a28 35.5 0 0 0 0 71v-12a16 23.5 0 0 1 0-47z"/>
+    <path d="M369 11a28 35.5 0 0 1 0 71v-12a16 23.5 0 0 0 0-47z"/>
+  </g>
+  <path fill="#FFFFFF" d="M47 11h2l10 18-29 53H8z"/>
+  <g fill="#FB0302">
+    <path d="M257 11h31v31z"/>
+    <path d="M62.5 39H65.5L68.5 45.5H63.87L58.56 55H73.5L75 57L73.5 59H56.32L51.57 67.5H80.5L88 82H53.5Q46 82 46 74V68.5Z"/>
+  </g>
+</svg>
