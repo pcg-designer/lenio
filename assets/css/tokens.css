@@ -59,6 +59,8 @@
   --c-surface-alt:var(--grey-50);
   --c-surface-warm:var(--warm-50);      /* warm off-white ("paper"): services section, expertise cards, review cards (Praveen) */
   --c-border:var(--grey-200);
+  --c-dot:var(--navy-300);              /* slider dots */
+  --c-dot-on:var(--c-brand);            /* the current slider dot */
   --c-border-strong:var(--grey-400);    /* form fields: clear enough to see */
   --c-field-line:var(--grey-150);       /* quote form fields */
   --c-topbar:var(--navy-700);           /* brand blue strip above the header */
@@ -70,6 +72,8 @@
   --c-on-dark-muted:var(--navy-200);
   --c-on-dark-border:rgb(255 255 255 / .6);
   --c-on-dark-line:rgb(255 255 255 / .15);    /* dividers on navy */
+  --c-on-dark-hover:rgb(255 255 255 / .7);   /* links on navy on hover: white at 70% (Praveen: 50% was too much) */
+  --c-on-dark-ring:rgb(255 255 255 / .06);    /* faint ring in the corner of the CTA panel */
   --c-star:var(--c-accent);             /* review stars: Lenio red */
   --c-focus:var(--yellow-400);
   --c-flag-bg:var(--yellow-100);        /* "to confirm" markers, never on the live site */
@@ -124,7 +128,9 @@
   --text-nav:0.9375rem;          /* header menu: 15px */
   --text-stat:var(--fs-2xl);
   --text-tile-stat:var(--fs-xl);   /* numbers in the hero stat tiles */
+  --text-guide-num:6.5rem;        /* big see-through 01-04 behind the service guide cards: 104px (half of 208, Praveen, 6 Dec) */
 
+  --lh-none:0.75;                 /* line box hugging the digits of big background numbers */
   --lh-tight:1.15;
   --lh-snug:1.3;
   --lh-body:1.6;
@@ -133,6 +139,7 @@
   --ls-wider:0.12em;
   --measure:68ch;         /* longest comfortable line of text */
   --measure-lead:40rem;
+  --measure-intro-wide:52rem;    /* longer section intros (services page): wider, so they sit on 3 lines (Praveen) */
   --measure-hero:56rem;   /* centred hero heading and text */
 
   /* ---------- 4. Space: fluid scale ---------- */
@@ -193,6 +200,9 @@
   --media-h-lg:clamp(17.5rem, 14.6154rem + 12.8205vw, 30rem);/* hero and portrait photo */
   --field-h-area:7rem;
   --field-h-area-compact:5rem;     /* message box in the compact quote form (Praveen) */
+  --dot:0.5rem;                    /* slider dots under the phone rows: 8px */
+  --dot-on:1.5rem;                 /* the current card's dot is a 24px dash */
+  --dot-hit:1.5rem;                /* tappable dot target: 24px */
   --project-w-phone:86%;           /* project card on phones: one full card and about 15% of the next (Praveen) */
   --tile-w-phone:80%;                                        /* hero photo width on phones (swipe for the next) */
   --mosaic-max:120rem;                                       /* hero mosaic: up to 1920 wide */
@@ -212,6 +222,7 @@
   --bw-3:3px;
   --shadow-sm:0 1px 3px rgb(15 46 61 / .08);
   --shadow-md:0 6px 24px rgb(15 46 61 / .08);
+  --shadow-header:0 var(--bw) 0 var(--c-border), 0 6px 20px rgb(15 46 61 / .06);  /* sticky header: a hairline and a soft shadow */
   --shadow-lg:0 16px 48px rgb(15 46 61 / .14);
 
   /* ---------- 7. Controls ---------- */
@@ -263,10 +274,21 @@
   --faq-icon-box:1.75rem;               /* the circle round them: 28px */
   --portfolio-ratio-phone:1 / 1;        /* portfolio card photo, phones and tablets: square, room for the caption */
   --portfolio-ratio:4 / 5;              /* tall card photo beside the questions from 64em */
+  --page-hero-h:calc(100svh - var(--topbar-h) - var(--header-h) - var(--action-bar-h));  /* inner-page hero, phones and tablets: top bar + header + hero + action bar = one screen (Praveen) */
+  --page-hero-h-wide:calc(100svh - var(--topbar-h) - var(--header-h));                    /* from 64em (no action bar) */
+  --page-hero-band-w:46rem;            /* hero band intro: two lines on laptops, the first ending at "detailing," (Praveen) */
+  --page-hero-min:30rem;                /* never shorter than this (landscape phones, small windows) */
+  --page-hero-focus:22% 40%;            /* phones and tablets: crop towards the left, so the Lenio engineer stays in view */
+  --page-hero-focus-wide:50% 40%;       /* from 48em: the whole width shows, centred */
+  --page-hero-shade:linear-gradient(rgb(15 46 61 / .55), rgb(15 46 61 / .35) 45%, rgb(15 46 61 / .55));  /* navy shade so the white H1 reads on any photo */
   --portfolio-scrim:linear-gradient(to top,rgb(15 46 61 / .92) 0%,rgb(15 46 61 / .7) 55%,rgb(15 46 61 / 0) 100%);  /* navy fade under the portfolio caption */
   --portfolio-focus:70% 50%;            /* keep the house in frame when cropped */
-  --creds-w:26rem;                      /* ICE and CABE logo pair */
-  --cred-h:5.5rem;                      /* logo tile height: 88px */
+  --creds-w:30rem;                      /* ICE and CABE logo pair (wider for the bigger logos, Praveen 6 Dec) */
+  --cred-h:6.5rem;                      /* logo tile height: 104px (was 88; names removed, logos a bit bigger, Praveen 6 Dec) */
+  --cta-panel-bg:linear-gradient(135deg, var(--c-brand), var(--c-brand-deep));  /* services CTA panel, like leniopartywall.co.uk */
+  --cta-ring:15rem;                     /* the ring's size: 240px */
+  --cta-ring-w:3.75rem;                 /* the ring's thickness: 60px */
+  --cred-h-open:6rem;                   /* ICE and CABE logos with no tile, services page: 96px (Praveen) */
   --areas-copy-w:30rem;                 /* text column beside the map, from 64em */
   --map-fade:10%;                       /* the map fades out over its outer 10% on every side */
   --tick-w:0.5rem;
@@ -306,6 +328,7 @@
   --z-skip:99;
   --o-motif:0.45;
   --o-disabled:0.5;
+  --o-guide-num:0.05;             /* how faint the big background numbers are */
 }
 
 /* Screen sizes this system is tuned for (CSS cannot read variables in @media,

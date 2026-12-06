@@ -3,7 +3,7 @@
 (function () {
   var SELF = document.currentScript;  /* this file's address: Lenis sits next to it in vendor/ */
   /* Hero photos fade in once downloaded (CSS, only with .reveal-on) */
-  document.querySelectorAll('.tile img').forEach(function (img) {
+  document.querySelectorAll('.tile img, .page-hero-media img').forEach(function (img) {
     var shown = function () { img.classList.add('is-loaded'); };
     if (img.complete && img.naturalWidth) shown(); else { img.addEventListener('load', shown); img.addEventListener('error', shown); }
   });
@@ -34,6 +34,7 @@
     var update = function () {
       ticking = false;
       var y = Math.max(0, window.scrollY), moved = y - lastY;
+      header.classList.toggle('is-stuck', y > (topbar ? topbar.offsetHeight : 0));  /* line and shadow only while stuck to the top (Praveen, 6 Dec) */
       var past = y > (topbar ? topbar.offsetHeight : 0) + header.offsetHeight;
       if (!past) { show(); lastY = y; return; }
       if (Math.abs(moved) < NUDGE) return;
@@ -45,25 +46,68 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     header.addEventListener('focusin', show);
+    update();  /* a page opened part-way down starts with the right state */
   }
 
   /* Phone sliders (hero photos, recent projects; the reviews use the same timing): start moving as soon as they are on
-     screen, glide to the next card, then loop. One timing for all (Praveen): each move glides over 1.5s and a new card
-     arrives every 4s. No buttons, dots or arrows. Rests after a touch or swipe; stops off screen or in a hidden tab;
-     never runs when reduced motion is on. Tablet and up: no slideshow. */
-  var SLIDE_GLIDE_MS = 1500, SLIDE_STEP_MS = 4000, SLIDE_REST_MS = 6000;
+     screen, glide to the next card, then loop. One timing for all (Praveen, 6 Dec: 1.5s / 4s felt very slow on phones):
+     each move glides over 0.7s and a new card arrives every 3.5s. Dots under the projects and reviews rows (Praveen, 6 Dec).
+     Rests after a touch or swipe; stops off screen or in a hidden tab; never runs when reduced motion is on.
+     Tablet and up: no slideshow. */
+  var SLIDE_GLIDE_MS = 700, SLIDE_STEP_MS = 3500, SLIDE_REST_MS = 6000;
   var slideStill = window.matchMedia('(prefers-reduced-motion: reduce)');
   /* Glide a row to a scroll position (ease-in-out). Snapping is off during the glide so it cannot jump ahead. */
-  var glideTo = function (row, to, stopped) {
+  var glideTo = function (row, to, stopped, done) {
     var from = row.scrollLeft, start = null;
     row.style.scrollSnapType = 'none';
+    row.isGliding = true;
     var frame = function (t) {
       if (start === null) start = t;
       var k = Math.min(1, (t - start) / SLIDE_GLIDE_MS), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       row.scrollLeft = from + (to - from) * e;
-      if (k < 1 && !stopped()) window.requestAnimationFrame(frame); else row.style.scrollSnapType = '';
+      if (k < 1 && !stopped()) { window.requestAnimationFrame(frame); return; }
+      row.style.scrollSnapType = ''; row.isGliding = false;
+      if (done) done();
     };
     window.requestAnimationFrame(frame);
+  };
+  /* Endless loop (Praveen, 6 Dec): a hidden, inert copy of the row's cards goes after the last card. The row glides on
+     into the copy and, once the copy of the first card is in place, jumps back to the real first card without a visible
+     change. A swipe that ends in the copy is moved back the same way. CSS hides the copies where the row is not a slider. */
+  var loopRow = function (row, items) {
+    if (!row || items.length < 2) return;
+    items.forEach(function (item) {
+      var copy = item.cloneNode(true);
+      copy.classList.add('loop-clone');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      copy.removeAttribute('id');
+      copy.querySelectorAll('img').forEach(function (im) {
+        im.removeAttribute('fetchpriority'); im.setAttribute('loading', 'lazy');
+        var shown = function () { im.classList.add('is-loaded'); };  /* hero photos fade in once downloaded, copies too */
+        if (im.complete && im.naturalWidth) shown(); else { im.addEventListener('load', shown); im.addEventListener('error', shown); }
+      });
+      row.appendChild(copy);
+    });
+    var first = row.querySelector('.loop-clone');
+    row.loopLength = function () { return first.offsetLeft - items[0].offsetLeft; };
+    row.loopWrap = function () {
+      var len = row.loopLength();
+      if (len > 0 && row.scrollLeft >= len - 2) { row.style.scrollSnapType = 'none'; row.scrollLeft -= len; row.style.scrollSnapType = ''; }
+    };
+    var settle = function () { if (!row.isGliding) row.loopWrap(); };
+    if ('onscrollend' in window) row.addEventListener('scrollend', settle);
+    else { var wait; row.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(settle, 150); }, { passive: true }); }
+  };
+  /* Glide one card on: into the loop copy (then back to the start unseen), or, for a row without a loop, back to 0 at the end. */
+  var stepOn = function (row, step, stopped) {
+    if (row.loopLength) {
+      var len = row.loopLength();
+      glideTo(row, Math.min((Math.round(row.scrollLeft / step) + 1) * step, len), stopped, row.loopWrap);
+      return;
+    }
+    var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    glideTo(row, atEnd ? 0 : Math.min(row.scrollLeft + step, row.scrollWidth - row.clientWidth), stopped);
   };
   var autoSlide = function (row, itemSel, when) {
     if (!row || !window.IntersectionObserver) return;
@@ -74,8 +118,7 @@
       if (!inView || document.hidden || resting()) return;
       var item = row.querySelector(itemSel); if (!item) return;
       var step = item.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0);
-      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      glideTo(row, atEnd ? 0 : Math.min(row.scrollLeft + step, row.scrollWidth - row.clientWidth), resting);
+      stepOn(row, step, resting);
     };
     var setup = function () {
       clearInterval(timer); clearTimeout(first); timer = null;
@@ -88,10 +131,54 @@
     when.addEventListener('change', setup); slideStill.addEventListener('change', setup);
     setup();
   };
+  /* Dots under a swipe row: the current card shows as a longer dash. Tappable when every dot can have a 24px target
+     (projects); position only when there are too many for that (18 reviews), where swiping does the moving. */
+  var addDots = function (row, items, cls, label, tappable) {
+    if (!row || items.length < 2) return;
+    var nav = document.createElement('div');
+    nav.className = 'dots ' + cls;
+    if (tappable) { nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', label); } else nav.setAttribute('aria-hidden', 'true');
+    var at = function (i) { return Math.min(items[i].offsetLeft - items[0].offsetLeft, row.scrollWidth - row.clientWidth); };
+    var dots = items.map(function (item, i) {
+      var d = document.createElement(tappable ? 'button' : 'span');
+      d.className = 'dot';
+      if (tappable) {
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Show ' + (i + 1) + ' of ' + items.length);
+        d.addEventListener('click', function () {
+          row.dispatchEvent(new Event('pointerdown'));  /* the row rests, as after a swipe */
+          glideTo(row, at(i), function () { return false; });
+        });
+      }
+      nav.appendChild(d);
+      return d;
+    });
+    row.parentNode.insertBefore(nav, row.nextSibling);
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var step = items[1].offsetLeft - items[0].offsetLeft; if (!step) return;
+      var i = row.loopLength ? Math.round(row.scrollLeft / step) % items.length
+        : row.scrollLeft >= row.scrollWidth - row.clientWidth - 4 ? items.length - 1 : Math.round(row.scrollLeft / step);
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-on', k === i);
+        if (tappable) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }
+      });
+    };
+    row.addEventListener('scroll', function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  };
   var phoneOnly = window.matchMedia('(max-width:47.99em)');
   var mosaic = document.querySelector('.mosaic');
+  if (mosaic) loopRow(mosaic, Array.prototype.slice.call(mosaic.querySelectorAll('.tile-label')).sort(function (x, y) {
+    return x.classList.contains('tile-end') - y.classList.contains('tile-end');  /* phone order: Loft Conversions last */
+  }));
+  if (document.querySelector('.grid-projects')) loopRow(document.querySelector('.grid-projects'), Array.prototype.slice.call(document.querySelectorAll('.grid-projects > .project')));
   autoSlide(mosaic, '.tile-label', phoneOnly);
   autoSlide(document.querySelector('.grid-projects'), '.project', phoneOnly);
+  var projectRow = document.querySelector('.grid-projects');
+  if (projectRow) addDots(projectRow, Array.prototype.slice.call(projectRow.querySelectorAll('.project:not(.loop-clone)')), 'dots-projects', 'Choose a project', true);
 
   /* Hero photo zoom: pause it while the photos are off screen, so it costs nothing once you scroll on. */
   if (mosaic && window.IntersectionObserver) {
@@ -134,13 +221,15 @@
         track.appendChild(copy);
       });
     });
+    var rvCards = Array.prototype.slice.call(wall.querySelectorAll('.rv-card:not([aria-hidden])'));
+    loopRow(wall, rvCards);
+    addDots(wall, rvCards, 'dots-reviews', '', false);
     var still = function () { return !seen || document.hidden; };
     var glideNext = function () {
       if (big.matches || still() || Date.now() < restTill) return;
       var card = wall.querySelector('.rv-card');
       var step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(wall).columnGap || 0);
-      var atEnd = wall.scrollLeft + wall.clientWidth >= wall.scrollWidth - 4;
-      glideTo(wall, atEnd ? 0 : wall.scrollLeft + step, function () { return Date.now() < restTill; });
+      stepOn(wall, step, function () { return Date.now() < restTill; });
     };
     var sync = function () {
       var moving = !quiet.matches;
@@ -239,18 +328,22 @@
      Request a Quote section; shown everywhere else. Without JS (or IntersectionObserver) it simply stays shown. */
   var bar = document.querySelector('.action-bar');
   if (bar && 'IntersectionObserver' in window) {
-    var heroBtn = document.querySelector('.hero-actions .btn'), quoteSec = document.getElementById('quote');
-    var atHero = !!heroBtn, atQuote = false;
-    var setBar = function () { var hide = atHero || atQuote; bar.classList.toggle('is-hidden', hide); bar.inert = hide; };
+    /* Also hidden while the footer is on screen, so the bar never covers it and the page needs no extra space at the
+       bottom for it (Praveen, 6 Dec: the old body padding left a blank strip under the footer). */
+    var heroBtn = document.querySelector('.hero-actions .btn'), quoteSec = document.getElementById('quote'), footer = document.querySelector('.site-footer');
+    var atHero = !!heroBtn, atQuote = false, atFooter = false;
+    var setBar = function () { var hide = atHero || atQuote || atFooter; bar.classList.toggle('is-hidden', hide); bar.inert = hide; };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.target === heroBtn) atHero = e.isIntersecting || e.boundingClientRect.top > 0;
+        else if (e.target === footer) atFooter = e.isIntersecting;
         else atQuote = e.isIntersecting;
       });
       setBar();
     });
     if (heroBtn) io.observe(heroBtn);
     if (quoteSec) io.observe(quoteSec);
+    if (footer) io.observe(footer);
     setBar();
   }
 
@@ -263,17 +356,17 @@
     var REVEAL_STEP = 80, REVEAL_MAX = 6;
     var mark = function (sel, how) {
       document.querySelectorAll(sel).forEach(function (el) {
-        if (el.closest('.hero-c') || el.closest('[data-reveal]') || el.querySelector('[data-reveal]')) return;
+        if (el.closest('.hero-c') || el.closest('.loop-clone') || el.closest('[data-reveal]') || el.querySelector('[data-reveal]')) return;
         el.setAttribute('data-reveal', how);
       });
     };
     /* halves first, so their insides move with them. Phones: the projects swipe row comes in as one piece */
     [['.who-photo', 'left'], ['.who-photo + div', 'right'], ['.why-choose-intro', 'left'], ['.choose-list', 'right'],
      ['.process-intro', 'left'], ['.process', 'right'], ['.areas-copy > :not(.areas-bg)', 'left'], ['.areas-bg', 'right'],
-     ['.faq-main', 'left'], ['.portfolio-card', 'right'], ['.quote-panel', 'left'], ['.quote-form', 'right']
+     ['.faq-main', 'left'], ['.portfolio-card', 'right'], ['.team-intro', 'left'], ['.team-case', 'right'], ['.work-main', 'left'], ['.work-sectors', 'right'], ['.quote-panel', 'left'], ['.quote-form', 'right']
     ].forEach(function (pair) { mark(pair[0], pair[1]); });
     ['.section-head > *', '.points-list > li', '.points-note', '.why-grid > *', '.svc-stack > li', '.rv-wall', '.rv-stats',
-     '.rv-faces', '.rv-link', window.matchMedia('(min-width:48em)').matches ? '.grid-projects > *' : '.grid-projects', '.more'
+     '.rv-faces', '.rv-link', '.guide > li', '.guide-note', '.rv-row > li', '.why-svc > li', '.clients > li', '.cta-panel', window.matchMedia('(min-width:48em)').matches ? '.grid-projects > *' : '.grid-projects', '.more'
     ].forEach(function (sel) { mark(sel, 'up'); });
 
     var done = function (el) {
@@ -312,7 +405,11 @@
         if (!target) return;
         e.preventDefault();
         var hdr = document.querySelector('.site-header');
-        lenis.scrollTo(target, { offset: -((hdr ? hdr.offsetHeight : 0) + 16) });
+        /* a part still waiting for its entrance sits a little lower (translateY); aim for where it will settle */
+        var lift = window.DOMMatrixReadOnly ? new DOMMatrixReadOnly(getComputedStyle(target).transform).m42 : 0;
+        /* a section lands flush with the top (the header hides on the way down; its own padding gives the space); anything else clears the header */
+        var gap = target.tagName === 'SECTION' ? 0 : (hdr ? hdr.offsetHeight : 0) + 16;
+        lenis.scrollTo(target, { offset: -gap - lift });
         if (history.pushState) history.pushState(null, '', id);
       });
     };

@@ -21,7 +21,12 @@ h1,.h1{font-weight:var(--fw-semibold)}
 strong,b{font-weight:var(--fw-medium)}
 a{color:var(--c-link)}
 a:hover{color:var(--c-link-hover)}
+/* Contact links (phone, email, WhatsApp, office address) never underline; they change colour on hover. Only links inside
+   running text are underlined (Praveen, 5-6 Dec). "Read all reviews on Google" is a text link, so it keeps its underline. */
+a:is([href^="tel:"],[href^="mailto:"],[href^="https://wa.me/"],[href^="https://maps.app.goo.gl/"]):not(.rv-link a){text-decoration:none;transition:color var(--dur-fast) var(--ease)}
+.cta-panel .cta-contacts a:hover{color:var(--c-on-dark-hover)}
 :target,:focus{scroll-margin-top:calc(var(--header-h) + var(--sp-sm))}
+section[id]{scroll-margin-top:0}  /* a section lands flush with the top: the header hides on the way down and the section's own padding gives the space (Praveen) */
 :focus-visible{outline:var(--focus-w) solid var(--c-focus);outline-offset:var(--focus-offset)}
 button,input,select,textarea{font:inherit;color:inherit}
 .skip{position:absolute;left:var(--off-screen)}
@@ -188,19 +193,20 @@ textarea.input{min-height:var(--field-h-area);resize:vertical}
 /* ---------- Top bar: brand blue strip. Address on the left, three contact icons on the right ---------- */
 .topbar{background:var(--c-topbar);color:var(--c-on-dark);font-size:var(--text-caption)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-xs);height:var(--topbar-h)}
-.topbar a{color:var(--c-on-dark);text-decoration:none}
+.topbar a{color:var(--c-on-dark);text-decoration:none;transition:color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)}
 .topbar svg{width:var(--icon-sm);height:var(--icon-sm);flex:none}
 .topbar-address{font-style:normal;min-width:0}
 .topbar-address a{display:flex;align-items:center;gap:var(--sp-2xs);height:var(--topbar-h);white-space:nowrap}
-.topbar-address a:hover span{text-decoration:underline}
+.topbar-address a:hover{color:var(--c-on-dark-hover)}  /* colour change only, no underline (Praveen, 6 Dec) */
 .street{display:none}
 .topbar-icons{display:flex;list-style:none;margin:0 calc((var(--icon-sm) - var(--tap-min)) / 2) 0 0;padding:0}
 .topbar-icons a{display:grid;place-items:center;width:var(--tap-min);height:var(--topbar-h);transition:background var(--dur-fast) var(--ease)}
 .topbar-icons a:hover{background:var(--c-topbar-hover)}
 
 /* ---------- Main header: white. Logo on the left; menu and the main button on the right ---------- */
-.site-header{position:sticky;top:0;z-index:var(--z-header);background:var(--c-surface);transition:transform var(--dur-slide) var(--ease-out)}
+.site-header{position:sticky;top:0;z-index:var(--z-header);background:var(--c-surface);transition:transform var(--dur-slide) var(--ease-out),box-shadow var(--dur-fast) var(--ease)}
 .site-header.is-hidden{transform:translateY(-100%)}
+.site-header.is-stuck{box-shadow:var(--shadow-header)}  /* only once the header is stuck to the top of the screen, never at the top of the page (Praveen) */
 .header-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2xs);height:var(--header-h)}
 .logo{display:block;flex:none}
 .logo img{height:var(--logo-h);width:auto}
@@ -460,8 +466,19 @@ textarea.input{min-height:var(--field-h-area);resize:vertical}
 /* Recent projects on phones: one swipe row like the hero photos (was 6 stacked cards, about 4 screens). Grid from 48em. */
 .grid-projects{display:flex;gap:var(--gap-grid);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding:var(--sp-2xs) var(--gutter);scroll-padding-inline:var(--gutter)}
 .grid-projects > .project{flex:0 0 var(--project-w-phone);scroll-snap-align:start}
+/* Endless loop copies (site.js loopRow): after every real card; hidden wherever the row is not a slider */
+.loop-clone{order:2}
+.rv-wall > .loop-clone{display:flex}
+/* Slider dots under the phone rows (Praveen, 6 Dec): small navy-grey dots, the current card a longer navy dash.
+   Project dots are buttons with a 24px target; review dots only show the position. */
+.dots{display:flex;justify-content:center;align-items:center;gap:var(--sp-2xs);margin-top:var(--sp-sm)}
+.dot,button.dot::before{display:block;width:var(--dot);height:var(--dot);border-radius:var(--r-pill);background:var(--c-dot);transition:width var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease)}
+.dot.is-on,button.dot.is-on::before{width:var(--dot-on);background:var(--c-dot-on)}
+.dots-projects{gap:0}
+button.dot{display:grid;place-items:center;width:var(--dot-hit);height:var(--dot-hit);padding:0;border:0;background:none;cursor:pointer;transition:none}
+button.dot::before{content:""}
+button.dot.is-on{background:none}
 /* Action bar (phones and tablets): Call, WhatsApp and Request a Quote fixed to the bottom of the screen. */
-body{padding-bottom:var(--action-bar-h)}
 .action-bar{position:fixed;z-index:var(--z-header);inset:auto 0 0;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:var(--sp-2xs);align-items:center;padding:var(--sp-2xs) var(--gutter);background:var(--c-surface);border-top:var(--bw) solid var(--c-border);transition:transform var(--dur-slide) var(--ease-out),visibility var(--dur-none) linear}
 .action-bar.is-hidden{visibility:hidden;transform:translateY(100%);transition:transform var(--dur-slide) var(--ease-out),visibility var(--dur-none) linear var(--dur-slide)}
 .action-link{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--bw);min-width:var(--tap-min);min-height:var(--tap-min);padding-inline:var(--sp-xs);font-size:var(--text-caption);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--c-heading);text-decoration:none}
@@ -473,6 +490,8 @@ body{padding-bottom:var(--action-bar-h)}
   .svc-art{aspect-ratio:4 / 3}
   .svc-text{padding:var(--svc-pad)}
   .svc-list li:nth-child(n+5){display:block}
+  .dots-projects{display:none}
+  .mosaic > .loop-clone,.grid-projects > .loop-clone{display:none}
   .grid-projects{display:grid;overflow:visible;margin-inline:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}  /* always 3 across from tablets up: 6 cards in 2 rows (Praveen) */
   /* slow zoom on the three large photos: tablet and up (phones already have the moving photo row) */
   .tile-l img{animation:tile-zoom var(--dur-zoom) ease-in-out infinite alternate}
@@ -514,7 +533,6 @@ body{padding-bottom:var(--action-bar-h)}
   .faq-main{grid-column:1;grid-row:2}
   .portfolio-card{grid-column:2;grid-row:2;margin-top:0}  /* photo starts level with the first question (Praveen) */
   .portfolio-img{flex:1;aspect-ratio:var(--portfolio-ratio)}
-  body{padding-bottom:0}
   .action-bar{display:none}
   /* Two columns inside the section padding (Praveen: same top and bottom space as every section). Text on the left,
      centred against the map; the map in its own column on the right, so it never runs into the padding. */
@@ -538,11 +556,13 @@ body{padding-bottom:var(--action-bar-h)}
   .split-wide-right{--split-cols:.8fr 1.2fr}
   .split-stretch{align-items:stretch}  /* the photo runs from the top of the text to the bottom of it */
   .split-stretch .who-photo{aspect-ratio:auto}
+  .dots-reviews{display:none}
   .rv-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;overflow:visible;margin-inline:0;padding:0;scroll-snap-type:none}
   .rv-col{display:block;min-width:0}
   .rv-track{display:grid;gap:var(--gap-grid)}
   .rv-wall.is-moving{height:var(--rv-h);overflow:hidden;mask-image:linear-gradient(transparent,var(--c-heading) var(--rv-fade),var(--c-heading) calc(100% - var(--rv-fade)),transparent)}
   .rv-wall.is-moving .rv-card[aria-hidden]{display:flex}
+  .rv-wall > .loop-clone.rv-card[aria-hidden],.rv-wall.is-moving > .loop-clone.rv-card[aria-hidden]{display:none}  /* beats .rv-wall.is-moving .rv-card[aria-hidden] */
   .rv-wall.is-moving .rv-track{padding-bottom:var(--gap-grid);animation:rv-up var(--dur-rv) linear infinite}
   .rv-wall.is-moving .rv-col:nth-child(2) .rv-track{animation-name:rv-down;animation-duration:var(--dur-rv-mid)}
   .rv-wall.is-moving .rv-col:nth-child(3) .rv-track{animation-duration:var(--dur-rv-last)}
@@ -573,7 +593,7 @@ body{padding-bottom:var(--action-bar-h)}
 .quote-contacts li:first-child{border-top:0}
 .quote-contacts .icon{flex:none;box-sizing:border-box;width:var(--icon-box);height:var(--icon-box);padding:var(--sp-2xs);border-radius:50%;background:var(--c-surface);color:var(--c-brand)}  /* navy icon in a white circle (Praveen) */
 .quote-contacts a{font-size:var(--text-contact);font-weight:var(--fw-light);color:var(--c-on-dark);text-decoration:none;transition:color var(--dur-fast) var(--ease)}
-.quote-contacts a:hover{color:var(--c-on-dark-muted)}
+.quote-contacts a:hover{color:var(--c-on-dark-hover)}
 .quote-form{gap:var(--sp-xs);background:var(--c-surface-warm);border-radius:0}  /* compact (Praveen) */
 .quote-form .input{padding-block:var(--sp-2xs);border-color:var(--c-field-line);border-radius:var(--r-sm);transition:border-color var(--dur-fast) var(--ease)}  /* #ddd, 4px corners (Praveen); still at least the 44px tap height */
 .quote-form .input:hover{border-color:var(--c-field-line)}
@@ -611,7 +631,9 @@ html.lenis{scroll-behavior:auto}  /* Lenis moves the page itself: the CSS glide 
 .to-top:active{transform:scale(.97)}  /* same press as .btn */
 .to-top .icon{width:var(--icon-md);height:var(--icon-md)}
 .action-bar.is-hidden ~ .to-top{bottom:var(--to-top-gap-phone)}  /* bar out of the way: sit in the corner */
+.footer-end p{padding-inline:calc(var(--tap-min) + var(--to-top-gap-phone))}  /* phones: the copyright stays clear of the back-to-top button in the corner */
 @media (min-width:64em){
+  .footer-end p{padding-inline:0}
   .to-top,.action-bar.is-hidden ~ .to-top{right:var(--to-top-gap);bottom:var(--to-top-gap)}
 }
 
@@ -622,5 +644,128 @@ html.lenis{scroll-behavior:auto}  /* Lenis moves the page itself: the CSS glide 
 html.reveal-on .hero-intro > *{animation:hero-in var(--dur-reveal) var(--ease-out) both}
 html.reveal-on .hero-intro > :nth-child(2){animation-delay:var(--hero-step)}
 html.reveal-on .hero-intro > :nth-child(3){animation-delay:calc(2 * var(--hero-step))}
-html.reveal-on .tile img{opacity:0;transition:opacity var(--dur-img) var(--ease-out)}
-html.reveal-on .tile img.is-loaded{opacity:1}
+html.reveal-on :is(.tile,.page-hero-media) img{opacity:0;transition:opacity var(--dur-img) var(--ease-out)}
+html.reveal-on :is(.tile,.page-hero-media) img.is-loaded{opacity:1}
+html.reveal-on .page-hero-title > *,html.reveal-on .page-hero-band .container > *{animation:hero-in var(--dur-reveal) var(--ease-out) both}
+html.reveal-on .page-hero-title > .btn{animation-delay:var(--hero-step)}
+html.reveal-on .page-hero-band .lead{animation-delay:calc(2 * var(--hero-step))}
+
+/* ---------- Services hub (services/, Praveen 5 Dec) ---------- */
+/* Inner-page hero (Praveen, 5 Dec): wide photo with the breadcrumb top left and the white H1 on a navy shade, then the intro on
+   a navy band. Top bar + header + hero fill exactly one screen; the photo takes whatever height the band leaves. */
+.page-hero{display:flex;flex-direction:column;height:var(--page-hero-h);min-height:var(--page-hero-min)}
+.page-hero-media{position:relative;display:flex;flex-direction:column;flex:1;background:var(--c-tile)}
+.page-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--page-hero-focus)}
+.page-hero-media::after{content:"";position:absolute;inset:0;background:var(--page-hero-shade)}
+.page-hero-media > .container{position:relative;z-index:1}
+.page-hero-title{display:grid;place-items:center;align-content:center;gap:var(--sp-md);flex:1;padding-block:var(--sp-md);text-align:center}  /* H1, then the white Explore Services button (Praveen) */
+.page-hero-title h1{max-width:var(--measure-hero);margin:0;color:var(--c-on-dark);text-wrap:balance}
+.page-hero-title .btn-outline{border-color:var(--c-surface)}  /* white button on the photo, no navy border (Praveen) */
+.page-hero-title .btn-outline:hover{border-color:var(--c-brand)}
+.page-hero-band{padding-block:var(--sp-sm);background:var(--c-brand);color:var(--c-on-dark);text-align:center}
+.page-hero-band .lead{max-width:var(--page-hero-band-w);margin:0 auto;font-size:var(--text-hero-intro);color:var(--c-on-dark)}  /* 20px / 300; band padding 16 -> 20px top and bottom (Praveen: max 20) */
+/* Breadcrumb, top left of the hero photo (like uscollegedata.com): muted link, white current page, a small chevron between */
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2xs);list-style:none;margin:0;padding:var(--sp-3xs) 0 0;font-size:var(--text-small);color:var(--c-on-dark)}  /* small top gap (Praveen); the 44px tap height of the links adds the rest */
+.crumbs li + li::before{content:"\203A";margin-right:var(--sp-2xs);color:var(--c-on-dark-muted)}
+.crumbs a{display:inline-flex;align-items:center;min-height:var(--tap-min);color:var(--c-on-dark-muted);text-decoration:none}
+.crumbs a:hover{color:var(--c-on-dark);text-decoration:underline}
+/* Who we work with (2/3) and the sectors panel (1/3, white on the warm projects section), home page */
+.work-split{--split-cols:minmax(0,2fr) minmax(0,1fr)}
+.work-main .intro{max-width:var(--measure-lead);margin-bottom:var(--sp-lg)}
+.work-list{display:grid;gap:var(--sp-md) var(--gap-grid);list-style:none;margin:0;padding:0}
+.work-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3xs) var(--sp-sm);align-items:center;align-content:start}
+.work-icon{display:grid;place-items:center;grid-row:span 2;align-self:start;width:var(--icon-box);height:var(--icon-box);border-radius:50%;background:var(--c-brand);color:var(--c-on-dark)}
+.work-icon .icon{width:var(--icon-md);height:var(--icon-md)}
+.work-list h3{margin:0;font-size:var(--text-h3);font-weight:var(--fw-medium)}
+.work-list p{grid-column:2;margin:0;font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-text-muted)}
+.work-sectors{padding:var(--card-pad);background:var(--c-surface);border-radius:var(--r-xl)}
+.work-sectors h3{margin:0 0 var(--sp-xs);font-size:var(--text-card-title);font-weight:var(--fw-medium)}
+.work-sectors ul{list-style:none;margin:0;padding:0}
+.work-sectors .work-icon{width:var(--icon-md);height:var(--icon-md);border-radius:0;background:none;color:var(--c-brand)}  /* sectors: the line icon alone, no circle (Praveen) */
+.work-sectors li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;gap:var(--sp-3xs) var(--sp-sm);padding-block:var(--sp-sm);border-top:var(--bw) solid var(--c-border)}
+.work-sectors span:not(.work-icon){grid-column:2}
+.work-sectors li:last-child{padding-bottom:0}
+.work-sectors strong{font-size:var(--text-list);font-weight:var(--fw-medium);color:var(--c-heading)}
+.work-sectors span:not(.work-icon){font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-text-muted)}
+@media (min-width:48em){.work-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Service guide: one white card per service (Praveen's reference): icon and number, title, who it is for, two situations, a link to the service below */
+.section-head .intro-wide{max-width:var(--measure-intro-wide)}  /* longer section intros on the services page share one wider measure (Praveen) */
+.guide{display:grid;gap:var(--gap-grid);list-style:none;margin:0 auto;padding:0}
+.guide-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:var(--sp-md);background:var(--c-surface-warm);border:var(--bw) solid var(--c-border);border-radius:var(--r-xl)}
+.guide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-sm)}
+.guide-icon{width:var(--icon-lg);height:var(--icon-lg);color:var(--c-brand)}
+.guide-num{position:absolute;z-index:-1;right:var(--sp-sm);bottom:var(--sp-sm);color:var(--c-brand);opacity:var(--o-guide-num);font-size:var(--text-guide-num);font-weight:var(--fw-medium);line-height:var(--lh-none);letter-spacing:var(--ls-tight);pointer-events:none}  /* big faint number in the bottom-right corner, behind the text, rising to the divider (Praveen, 6 Dec) */
+.guide-title{margin:0 0 var(--sp-3xs);font-size:var(--text-card-title);font-weight:var(--fw-medium)}
+.guide-for{margin:0;padding-bottom:var(--sp-sm);border-bottom:var(--bw) solid var(--c-border);font-size:var(--text-small);color:var(--c-text-muted)}
+.guide-sits{display:grid;gap:var(--sp-2xs);list-style:none;margin:0;padding:var(--sp-sm) 0;font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-heading)}
+.guide-sits li{display:flex;align-items:flex-start;gap:var(--sp-2xs)}
+.guide-sits .icon{flex:none;width:var(--icon-sm);height:var(--icon-sm);margin-top:var(--sp-3xs);color:var(--c-brand)}
+.guide-link{display:inline-flex;align-items:center;gap:var(--sp-2xs);align-self:flex-start;min-height:var(--tap-min);margin-top:auto;color:var(--c-link);font-size:var(--text-list);font-weight:var(--fw-medium);text-decoration:none}
+.guide-link .icon{width:var(--icon-sm);height:var(--icon-sm);transition:transform var(--dur-fast) var(--ease-out)}
+.guide-link:hover{color:var(--c-link-hover);text-decoration:underline}
+@media (hover:hover){.guide-link:hover .icon{transform:translateX(var(--sp-3xs))}}
+.guide-note{margin:var(--sp-lg) 0 0;text-align:center;font-size:var(--text-list);font-weight:var(--fw-light)}
+.guide-note a{font-weight:var(--fw-regular);white-space:nowrap}
+/* Hub service cards show every item on phones too (the home cards show 4) */
+.svc-full .svc-list li:nth-child(n+5){display:block}
+/* One team: a loft conversion as the example, numbered because it is a real sequence */
+.team-intro .intro{max-width:var(--measure-lead);margin-bottom:0;color:var(--c-text-muted)}
+.team-for{margin:0 0 var(--sp-sm);font-size:var(--text-h3);color:var(--c-heading)}  /* an h3: the title of the steps (Praveen) */
+.team-steps{display:grid;gap:var(--sp-xs);list-style:none;margin:0;padding:0;counter-reset:step}
+.team-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--sp-3xs) var(--sp-sm);padding:var(--sp-sm) var(--sp-md);background:var(--c-surface-warm);border:var(--bw) solid var(--c-border);border-radius:var(--r-md);counter-increment:step;font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-heading)}  /* phones: the service under the text; from 48em on the right */
+.team-steps li::before{content:counter(step);grid-area:1 / 1;display:grid;place-items:center;flex:none;width:var(--faq-icon-box);height:var(--faq-icon-box);border-radius:50%;background:var(--c-accent);color:var(--c-on-dark);font-size:var(--text-caption);font-weight:var(--fw-medium)}
+.team-steps li > span:first-child{grid-area:1 / 2}
+.team-svc{grid-area:2 / 2;font-size:var(--text-pill);font-weight:var(--fw-regular);color:var(--c-brand)}
+/* Reviews: one card per service, side by side from 64em */
+.rv-row{display:grid;gap:var(--gap-grid);list-style:none;margin:0;padding:0}
+.rv-row .rv-card{background:var(--c-surface)}
+/* Why Lenio + How it works (services page, white): four outlined reason boxes like the step boxes below, red icon circles,
+   then a divider and the worked example, with the ICE and CABE logos under its intro */
+.section-dark .section-head p{color:var(--c-on-dark-body)}
+.section-dark .divider{border-top-color:var(--c-on-dark-line)}
+.why-svc{display:grid;gap:var(--gap-grid);list-style:none;margin:0 auto;padding:0}
+.why-svc > li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start;gap:var(--sp-xs) var(--sp-sm);padding:var(--card-pad);background:var(--c-surface-warm);border:var(--bw) solid var(--c-border);border-radius:var(--r-xl)}  /* paper cards, 2x2 from 48em; icon and title on one line (Praveen) */
+.why-svc > li > h3{align-self:center}
+.why-svc > li > :not(.work-icon):not(h3){grid-column:1 / -1}
+.why-svc .work-icon{grid-row:auto;background:var(--c-accent)}
+.why-svc h3,.client h3{margin:0;font-size:var(--text-h3);font-weight:var(--fw-medium)}
+.why-svc p{margin:0;font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-text-muted)}
+.why-creds{margin-top:var(--sp-lg);padding-top:var(--sp-lg);border-top:var(--bw) solid var(--c-border)}  /* ICE and CABE logos under the How It Works intro, a line above (Praveen) */
+.why-creds .cred-label{margin-top:0;font-size:var(--text-h3);color:var(--c-heading)}
+.why-creds .cred-logo{height:var(--cred-h-open);padding:0;background:none;border-radius:0}  /* the logos alone: no tile, no border, no repeated names (Praveen) */
+.why-creds .cred-logo img{object-position:left center}
+.client > p{margin:0;font-size:var(--text-list);font-weight:var(--fw-light);color:var(--c-text-muted)}
+/* Recent project line in a service block */
+.svc-example{margin:var(--sp-md) 0 0;font-size:var(--text-list);font-weight:var(--fw-light)}
+.svc-example a{font-weight:var(--fw-regular)}
+.svc-dark .svc-example a{color:var(--c-on-dark)}
+/* Who we work with (services page): a white card per client type, the services they use as pills at the foot */
+.clients{display:grid;gap:var(--gap-grid);list-style:none;margin:0;padding:0}
+.client{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-xs);padding:var(--card-pad);background:var(--c-surface);border-radius:var(--r-xl)}
+.client-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2xs);align-self:stretch;list-style:none;margin:auto 0 0;padding:var(--sp-sm) 0 0;border-top:var(--bw) solid var(--c-border)}
+.client-tags li{padding:var(--sp-3xs) var(--sp-2xs);border-radius:var(--r-pill);background:var(--c-surface);color:var(--c-brand);font-size:var(--text-pill);font-weight:var(--fw-regular)}
+.client .client-tags li{background:var(--c-brand-tint)}  /* white client cards on paper: tinted pills; the paper Why cards keep white pills */
+/* Final CTA (services page): a rounded navy panel after a divider, centred, a faint ring bottom left (Praveen's reference) */
+.cta-panel{position:relative;isolation:isolate;overflow:hidden;padding:var(--sp-xl) var(--sp-md);background:var(--cta-panel-bg);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);text-align:center;color:var(--c-on-dark-body)}
+.cta-panel::before{content:"";position:absolute;z-index:-1;left:calc(var(--cta-ring) / -4);bottom:calc(var(--cta-ring) / -3);width:var(--cta-ring);height:var(--cta-ring);border:var(--cta-ring-w) solid var(--c-on-dark-ring);border-radius:50%}
+.cta-panel h2{color:var(--c-on-dark)}
+.cta-panel p{max-width:var(--measure-intro-wide);margin:0 auto var(--sp-sm);font-size:var(--text-intro);font-weight:var(--fw-light)}
+.cta-panel .cta-lead{margin-bottom:var(--sp-lg)}
+.cta-panel a:not(.btn){color:var(--c-on-dark)}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-sm);margin-bottom:var(--sp-lg)}
+.cta-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-sm) var(--sp-lg);max-width:var(--measure-intro-wide);list-style:none;margin:0 auto;padding:var(--sp-md) 0 0;border-top:var(--bw) solid var(--c-on-dark-line)}  /* a line under the buttons, then WhatsApp, email and office as icon rows (Praveen) */
+.cta-contacts li{display:inline-flex;align-items:center;gap:var(--sp-2xs);font-size:var(--text-list);font-weight:var(--fw-light)}
+.cta-contacts .icon{flex:none;width:var(--icon-md);height:var(--icon-md);color:var(--c-on-dark)}
+@media (min-width:48em){
+  .page-hero-media img{object-position:var(--page-hero-focus-wide)}
+  .guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-steps li{grid-template-columns:auto minmax(0,1fr) auto}
+  .team-svc{grid-area:1 / 3}
+  .why-svc,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-panel{padding-inline:var(--sp-xl)}
+}
+@media (min-width:64em){
+  .page-hero{height:var(--page-hero-h-wide)}
+  .guide,.clients,.why-svc{width:var(--why-grid-w);margin-inline:auto}
+  .rv-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
