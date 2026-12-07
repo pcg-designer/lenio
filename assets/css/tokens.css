@@ -262,6 +262,7 @@
   --portfolio-ratio:4 / 5;
   --page-hero-h:calc(100svh - var(--topbar-h) - var(--header-h) - var(--action-bar-h));
   --page-hero-h-wide:calc(100svh - var(--topbar-h) - var(--header-h));
+  --page-hero-band-w-wide:54rem;
   --page-hero-band-w:46rem;
   --page-hero-min:30rem;
   --page-hero-focus:22% 40%;
