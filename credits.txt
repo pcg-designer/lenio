@@ -1,0 +1,10 @@
+Lenio Group website: third-party credits
+
+Icons (SVG Repo, https://www.svgrepo.com/):
+- Phone, by blivesta (Flexicon Sharp Interface Glyphs). MIT License.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files, to deal in the Software without restriction, subject to the above copyright notice and this
+  permission notice being included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED
+  "AS IS", WITHOUT WARRANTY OF ANY KIND.
+- Envelope, by pixelbazaar (Responsive Solid Icons). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- WhatsApp logo variant and Map pin. SVG Repo License.

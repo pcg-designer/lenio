@@ -13,29 +13,27 @@
 <link rel="preload" href="assets/fonts/prompt-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>/* Entrance animations: hide the parts that fade in, before the first paint. Never with reduced motion; if site.js has not started within 3s, show everything. */(function(d){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('reveal-on');setTimeout(function(){if(!window.lenioReveal)d.classList.remove('reveal-on')},3000)})(document.documentElement)</script>
+<script>(function(d){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('reveal-on');setTimeout(function(){if(!window.lenioReveal)d.classList.remove('reveal-on')},3000)})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ TOP BAR (shared on every page) ============ -->
 <div class="topbar">
   <div class="container topbar-in">
     <address class="topbar-address">
       <a href="https://maps.app.goo.gl/5YUa3mRXdm8UYKm6A" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <svg class="icon-solid" viewBox="0 0 293.334 293.334" aria-hidden="true"><path d="M146.667,0C94.903,0,52.946,41.957,52.946,93.721c0,22.322,7.849,42.789,20.891,58.878 c4.204,5.178,11.237,13.331,14.903,18.906c21.109,32.069,48.19,78.643,56.082,116.864c1.354,6.527,2.986,6.641,4.743,0.212 c5.629-20.609,20.228-65.639,50.377-112.757c3.595-5.619,10.884-13.483,15.409-18.379c6.554-7.098,12.009-15.224,16.154-24.084 c5.651-12.086,8.882-25.466,8.882-39.629C240.387,41.962,198.43,0,146.667,0z M146.667,144.358 c-28.892,0-52.313-23.421-52.313-52.313c0-28.887,23.421-52.307,52.313-52.307s52.313,23.421,52.313,52.307 C198.98,120.938,175.559,144.358,146.667,144.358z"/><circle cx="146.667" cy="90.196" r="21.756"/></svg>
         <span><span class="street">5a-7a St. James’s Road, </span>Croydon, CR0 2SB</span>
       </a>
     </address>
     <ul class="topbar-icons">
-      <li><a href="https://wa.me/447831199962" target="_blank" rel="noopener" aria-label="WhatsApp +44 78 3119 9962 (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3.2 3z"/><path d="M9 8.5c-.3 3.3 3.2 6.8 6.5 6.5l.8-1.7-2-1-.9.9a4.5 4.5 0 0 1-2.1-2.1l.9-.9-1-2z"/></svg></a></li>
-      <li><a href="tel:+442045588272" aria-label="Call +44 20 4558 8272"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a></li>
-      <li><a href="mailto:admin@leniogroup.com" aria-label="Email admin@leniogroup.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></a></li>
+      <li><a href="https://wa.me/447831199962" target="_blank" rel="noopener" aria-label="WhatsApp +44 78 3119 9962 (opens in a new tab)"><svg class="icon-solid" viewBox="0 0 30.667 30.667" aria-hidden="true"><path d="M30.667,14.939c0,8.25-6.74,14.938-15.056,14.938c-2.639,0-5.118-0.675-7.276-1.857L0,30.667l2.717-8.017 c-1.37-2.25-2.159-4.892-2.159-7.712C0.559,6.688,7.297,0,15.613,0C23.928,0.002,30.667,6.689,30.667,14.939z M15.61,2.382 c-6.979,0-12.656,5.634-12.656,12.56c0,2.748,0.896,5.292,2.411,7.362l-1.58,4.663l4.862-1.545c2,1.312,4.393,2.076,6.963,2.076 c6.979,0,12.658-5.633,12.658-12.559C28.27,8.016,22.59,2.382,15.61,2.382z M23.214,18.38c-0.094-0.151-0.34-0.243-0.708-0.427 c-0.367-0.184-2.184-1.069-2.521-1.189c-0.34-0.123-0.586-0.185-0.832,0.182c-0.243,0.367-0.951,1.191-1.168,1.437 c-0.215,0.245-0.43,0.276-0.799,0.095c-0.369-0.186-1.559-0.57-2.969-1.817c-1.097-0.972-1.838-2.169-2.052-2.536 c-0.217-0.366-0.022-0.564,0.161-0.746c0.165-0.165,0.369-0.428,0.554-0.643c0.185-0.213,0.246-0.364,0.369-0.609 c0.121-0.245,0.06-0.458-0.031-0.643c-0.092-0.184-0.829-1.984-1.138-2.717c-0.307-0.732-0.614-0.611-0.83-0.611 c-0.215,0-0.461-0.03-0.707-0.03S9.897,8.215,9.56,8.582s-1.291,1.252-1.291,3.054c0,1.804,1.321,3.543,1.506,3.787 c0.186,0.243,2.554,4.062,6.305,5.528c3.753,1.465,3.753,0.976,4.429,0.914c0.678-0.062,2.184-0.885,2.49-1.739 C23.307,19.268,23.307,18.533,23.214,18.38z"/></svg></a></li>
+      <li><a href="tel:+442045588272" aria-label="Call +44 20 4558 8272"><svg class="icon-solid" viewBox="4.5 4.5 23 23" aria-hidden="true"><path d="M11.748 5.773S11.418 5 10.914 5c-.496 0-.754.229-.926.387S6.938 7.91 6.938 7.91s-.837.731-.773 2.106c.054 1.375.323 3.332 1.719 6.058 1.386 2.72 4.855 6.876 7.047 8.337 0 0 2.031 1.558 3.921 2.191.549.173 1.647.398 1.903.398.26 0 .719 0 1.246-.385.536-.389 3.543-2.807 3.543-2.807s.736-.665-.119-1.438c-.859-.773-3.467-2.492-4.025-2.944-.559-.459-1.355-.257-1.699.054-.343.313-.956.828-1.031.893-.112.086-.419.365-.763.226-.438-.173-2.234-1.148-3.899-3.426-1.655-2.276-1.837-3.02-2.084-3.824a.56.56 0 0 1 .225-.657c.248-.172 1.161-.933 1.161-.933s.591-.583.344-1.27-1.906-4.716-1.906-4.716z"/></svg></a></li>
+      <li><a href="mailto:admin@leniogroup.com" aria-label="Email admin@leniogroup.com"><svg class="icon-solid" viewBox="0 8 64 48" aria-hidden="true"><path d="M43.416,35.812c-0.448-0.322-0.55-0.947-0.228-1.396c0.321-0.448,0.947-0.55,1.396-0.228L64,48.168V15.475 L32.597,38.803C32.419,38.935,32.21,39,32,39s-0.419-0.065-0.597-0.197L0,15.475v32.693l19.416-13.979 c0.449-0.321,1.073-0.22,1.396,0.228c0.322,0.448,0.221,1.073-0.228,1.396L0,50.632V52c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4 v-1.368L43.416,35.812z"/><path d="M32,36.754l32-23.771V12c0-2.211-1.789-4-4-4H4c-2.211,0-4,1.789-4,4v0.982L32,36.754z"/></svg></a></li>
     </ul>
   </div>
 </div>
 
-<!-- ============ MAIN HEADER (shared on every page) ============ -->
 <header class="site-header">
   <div class="container header-bar">
     <a class="logo" href="./" aria-label="Lenio Group home"><img src="assets/img/lenio-logo.svg" alt="Lenio Group" width="400" height="93"></a>
@@ -44,8 +42,9 @@
         <li><a class="nav-link" href="services/">Services</a></li>
         <li><a class="nav-link" href="projects/">Projects</a></li>
         <li><a class="nav-link" href="areas/london/">Areas</a></li>
-        <li><a class="nav-link" href="about-us/">About</a></li>
+        <li><a class="nav-link" href="about-us/">About Us</a></li>
         <li><a class="nav-link" href="blog/">Guides</a></li>
+        <li><a class="nav-link" href="contact-us/">Contact Us</a></li>
       </ul>
     </nav>
     <div class="header-right">
@@ -54,11 +53,9 @@
     </div>
   </div>
 </header>
-<!-- ============ END HEADER ============ -->
 
 <main id="main">
 
-  <!-- 1. FIRST SCREEN: centred heading, one button, then a mosaic of real Lenio project photos -->
   <section class="hero-c">
     <div class="container hero-intro">
       <h1>Structural Engineers in Croydon and London</h1>
@@ -96,11 +93,10 @@
     </div>
   </section>
 
-  <!-- 2. KEY POINTS: navy strip with 4 points, then one line that says what Lenio Group does, with links to the official rules -->
   <section class="points" aria-label="Why Lenio Group">
     <ul class="points-list container">
       <li><span class="points-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.3 7.5 21l4.5-2.6 4.5 2.6-1.1-7.7"/></svg></span>Chartered Engineer</li>
-      <li><span class="points-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Based in Croydon</li>
+      <li><span class="points-icon"><svg class="icon icon-solid" viewBox="0 0 293.334 293.334" aria-hidden="true"><path d="M146.667,0C94.903,0,52.946,41.957,52.946,93.721c0,22.322,7.849,42.789,20.891,58.878 c4.204,5.178,11.237,13.331,14.903,18.906c21.109,32.069,48.19,78.643,56.082,116.864c1.354,6.527,2.986,6.641,4.743,0.212 c5.629-20.609,20.228-65.639,50.377-112.757c3.595-5.619,10.884-13.483,15.409-18.379c6.554-7.098,12.009-15.224,16.154-24.084 c5.651-12.086,8.882-25.466,8.882-39.629C240.387,41.962,198.43,0,146.667,0z M146.667,144.358 c-28.892,0-52.313-23.421-52.313-52.313c0-28.887,23.421-52.307,52.313-52.307s52.313,23.421,52.313,52.307 C198.98,120.938,175.559,144.358,146.667,144.358z"/><circle cx="146.667" cy="90.196" r="21.756"/></svg></span>Based in Croydon</li>
       <li><span class="points-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="m9 14.5 2.2 2.2 4-4.2"/></svg></span>Building Control</li>
       <li><span class="points-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8V11c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V5.8z"/></svg></span>ICE &amp; CABE Member</li>
     </ul>
@@ -109,7 +105,6 @@
     </div>
   </section>
 
-  <!-- 3. CHARTERED ENGINEERING EXPERTISE (lines taken from lenioconsultants.co.uk, leniopartywall.co.uk and the old leniogroup.com) -->
   <section class="section" aria-labelledby="why-h">
     <div class="container">
       <div class="section-head section-head-center">
@@ -156,7 +151,6 @@
     </div>
   </section>
 
-  <!-- 4. SERVICES: what do you need help with? -->
   <section class="section section-warm" aria-labelledby="svc-h">
     <div class="container">
       <div class="section-head section-head-center">
@@ -164,7 +158,7 @@
         <p class="intro">Structural engineering, structural surveys, party wall surveys and rebar detailing, from experienced and professionally qualified structural engineers and party wall surveyors.</p>
       </div>
       <ul class="svc-stack">
-        <li class="svc svc-light">
+        <li class="svc">
           <div class="svc-text">
             <h3 class="svc-name">Structural Design</h3>
             <p class="svc-intro">Structural design and calculations for extensions, lofts and new builds, ready for building control.</p>
@@ -201,7 +195,7 @@
           </div>
           <div class="svc-art"><img src="assets/img/services/structural-survey.webp" srcset="assets/img/services/structural-survey-600.webp 600w, assets/img/services/structural-survey.webp 1200w" sizes="(min-width:90em) 45rem, (min-width:64em) 50vw, 100vw" width="1200" height="1200" alt="Structural survey: an engineer inspects a stepped crack in a brick wall, with a crack monitoring gauge fixed across it" loading="lazy" decoding="async"></div>
         </li>
-        <li class="svc svc-light">
+        <li class="svc">
           <div class="svc-text">
             <h3 class="svc-name">Party Wall Survey</h3>
             <p class="svc-intro">Party Wall etc. Act 1996 surveys for building owners and adjoining owners, from the first notice to completion.</p>
@@ -243,7 +237,6 @@
     </div>
   </section>
 
-  <!-- 5. WHO WE ARE -->
   <section class="section" aria-labelledby="who-h">
     <div class="container split split-wide-right split-stretch">
       <figure class="who-photo"><img src="assets/img/lenio-structural-engineers-london.webp" srcset="assets/img/lenio-structural-engineers-london-960.webp 960w, assets/img/lenio-structural-engineers-london.webp 1920w" sizes="(min-width:64em) 40vw, 100vw" width="1920" height="1280" alt="Elizabeth Tower (Big Ben) and the Houses of Parliament beside Westminster Bridge, London" loading="lazy" decoding="async"></figure>
@@ -258,12 +251,11 @@
       </div>
     </div>
 
-    <!-- 6. REVIEWS, inside the who-we-are section under a divider (Praveen): real Google reviews, word for word (research/google-reviews-from-sister-sites.json). Highlights and service tags are our labels. -->
     <div class="container" role="region" aria-labelledby="reviews-h">
       <hr class="divider">
       <div class="section-head section-head-center">
         <h2 id="reviews-h">What Our Clients Say</h2>
-        <p class="intro">Real Google reviews from homeowners, builders and developers across London, shown exactly as written.</p>
+        <p class="intro">Wondering what it is like to work with us? Homeowners, builders and developers across London tell you, in their own words.</p>
       </div>
       <div class="rv-wall" aria-label="Google reviews">
         <div class="rv-col">
@@ -271,41 +263,41 @@
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Mortgage Approved</span><span class="rv-tag">Structural Survey</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;I had a really positive experience with LENIO. The structural report was thorough, professionally put together, and exactly what I needed to satisfy my mortgage lender, ultimately allowing my<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> mortgage to be approved.</span></p><p class="rv-rest-p">They were excellent throughout the process, calling me on several occasions to keep me updated, explain things clearly, and answer any questions I had. As someone navigating the property-buying process for the first time, I really appreciated their communication and willingness to help.</p><p class="rv-rest-p">The service was exceptional value for money. I received quotes from other companies for the same work that were almost double the price, so I was incredibly impressed with the quality of service I received for the cost.</p><p class="rv-rest-p">I would absolutely recommend LENIO to anyone needing structural engineering or survey services. Professional, helpful, thorough, and very reasonably priced, thank you!<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;I had a really positive experience with LENIO. The structural report was thorough, professionally put together, and exactly what I needed to satisfy my mortgage lender, ultimately allowing my<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> mortgage to be approved.</span></p><p class="rv-rest-p">They were excellent throughout the process, calling me on several occasions to keep me updated, explain things clearly, and answer any questions I had. As someone navigating the property-buying process for the first time, I really appreciated their communication and willingness to help.</p><p class="rv-rest-p">The service was exceptional value for money. I received quotes from other companies for the same work that were almost double the price, so I was incredibly impressed with the quality of service I received for the cost.</p><p class="rv-rest-p">I would absolutely recommend LENIO to anyone needing structural engineering or survey services. Professional, helpful, thorough, and very reasonably priced, thank you!<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/robyn-dale.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Robyn Dale</strong><span>Google review, October 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/robyn-dale.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Robyn Dale</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Above and Beyond</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Fantastic company to work alongside - they have gone over and beyond to help us complete a new project and are still there to support us with anything we need. Would highly recommend to anyone - trustworthy, polite, prompt and professional.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sam-suri.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sam Suri</strong><span>Google review, December 2025</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sam-suri.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sam Suri</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Difficult Neighbour Handled</span><span class="rv-tag">Party Wall</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;I am extremely grateful to LENIO Consultants Ltd for their professionalism and outstanding support throughout my party wall matter. The adjoining owner was exceptionally difficult, which made the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> process both stressful and prolonged, However, the surveyor handled the situation with remarkable patience, calmness, and expertise.</span></p><p class="rv-rest-p">He was clear, fair, and reassuring at every stage, and his in depth knowledge of the Party Wall Act was evident throughout. Thanks to his persistence and professional approach, the Party Wall Award was successfully completed.</p><p class="rv-rest-p">I would highly recommend LENIO Consultants Ltd to anyone, particularly those facing a challenging neighbour situation.<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;I am extremely grateful to LENIO Consultants Ltd for their professionalism and outstanding support throughout my party wall matter. The adjoining owner was exceptionally difficult, which made the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> process both stressful and prolonged, However, the surveyor handled the situation with remarkable patience, calmness, and expertise.</span></p><p class="rv-rest-p">He was clear, fair, and reassuring at every stage, and his in depth knowledge of the Party Wall Act was evident throughout. Thanks to his persistence and professional approach, the Party Wall Award was successfully completed.</p><p class="rv-rest-p">I would highly recommend LENIO Consultants Ltd to anyone, particularly those facing a challenging neighbour situation.<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sash-siva.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sash siva</strong><span>Google review, December 2025</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sash-siva.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sash siva</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Clear Explanations</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Easan was professional, knowledgeable and helpful. The engineer was thorough, explained things clearly and provided excellent service. I would happily recommend him.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/nik-hi.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Nik hi</strong><span>Google review, October 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/nik-hi.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Nik hi</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Tight Deadline Met</span><span class="rv-tag">Structural Design</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;Ethan and his team were superb! They delivered the drawings within the very tight deadline (and did so quickly). The entire process, from start to finish, was well-communicated, robust, smooth, and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> affordable. I would definitely recommend anyone looking for planning drawings, structural-design advice, and more.</span></p><p class="rv-rest-p">I'll certainly be recommending them to family and friends and will return for any future major projects.<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;Ethan and his team were superb! They delivered the drawings within the very tight deadline (and did so quickly). The entire process, from start to finish, was well-communicated, robust, smooth, and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> affordable. I would definitely recommend anyone looking for planning drawings, structural-design advice, and more.</span></p><p class="rv-rest-p">I'll certainly be recommending them to family and friends and will return for any future major projects.<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/abbas-mohammed.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Abbas Mohammed</strong><span>Google review, December 2025</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/abbas-mohammed.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Abbas Mohammed</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Smooth and Timely</span><span class="rv-tag">Party Wall</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Good expert advice and managed the process smoothly and timely.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/vijay-mahendrakar.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Vijay Mahendrakar</strong><span>Google review, October 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/vijay-mahendrakar.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Vijay Mahendrakar</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
           </ul>
         </div>
@@ -314,41 +306,41 @@
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Flawless Design Report</span><span class="rv-tag">Structural Design</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;I highly recommend Lenio Consultants Ltd! I recently worked with them on a structural drawing project and received a flawless Structural Design Calculation Report &amp; Drawings.</p><p>A special thanks to Easan, Sarini and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> Malsha for their exceptional communication—they were incredibly supportive, responsive, and a true pleasure to work with throughout the process. The professionalism of the entire team is top-tier.</span></p><p class="rv-rest-p">I will definitely be recommending them to my network and absolutely plan on using them again for our upcoming second side extension work. Thank you for the fantastic service!<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;I highly recommend Lenio Consultants Ltd! I recently worked with them on a structural drawing project and received a flawless Structural Design Calculation Report &amp; Drawings.</p><p>A special thanks to Easan, Sarini and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> Malsha for their exceptional communication—they were incredibly supportive, responsive, and a true pleasure to work with throughout the process. The professionalism of the entire team is top-tier.</span></p><p class="rv-rest-p">I will definitely be recommending them to my network and absolutely plan on using them again for our upcoming second side extension work. Thank you for the fantastic service!<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sivasubramaniam-jeyaganesh.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sivasubramaniam Jeyaganesh</strong><span>Google review, July 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/sivasubramaniam-jeyaganesh.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Sivasubramaniam Jeyaganesh</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Short-Notice Inspection</span><span class="rv-tag">Structural Survey</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Used this company for structural assesment, recomended by a kitchen fitting company. They’ve carried out the inspection on short notice and well communicated the process all a long.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/leo-santa.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Leo Santa</strong><span>Google review, October 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/leo-santa.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Leo Santa</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Kept Everything Moving</span><span class="rv-tag">Party Wall</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Professional, communicative and efficient. LENIO handled a multi-party wall process for my development project and kept everything moving. Would highly recommend.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/dawn-mabibi.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Dawn Mabibi</strong><span>Google review, August 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/dawn-mabibi.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Dawn Mabibi</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Genuinely Diligent</span><span class="rv-tag">Structural Survey</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;Eason carried out some structural surveying work for us and I honestly couldn’t recommend him more highly. He was punctual, courteous and extremely professional throughout. He spent real time on the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> job... was very thorough</span></p><p class="rv-rest-p">and clearly takes pride in doing things properly rather than rushing.</p><p class="rv-rest-p">He explained structural issues clearly and pragmatically, and inspired a lot of confidence in his judgement. Communication was excellent from start to finish and he was a pleasure to deal with</p><p class="rv-rest-p">If you’re looking for someone reliable, highly skilled and genuinely diligent Eason is absolutely the person to call<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;Eason carried out some structural surveying work for us and I honestly couldn’t recommend him more highly. He was punctual, courteous and extremely professional throughout. He spent real time on the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> job... was very thorough</span></p><p class="rv-rest-p">and clearly takes pride in doing things properly rather than rushing.</p><p class="rv-rest-p">He explained structural issues clearly and pragmatically, and inspired a lot of confidence in his judgement. Communication was excellent from start to finish and he was a pleasure to deal with</p><p class="rv-rest-p">If you’re looking for someone reliable, highly skilled and genuinely diligent Eason is absolutely the person to call<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/gerry-diver.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Gerry Diver</strong><span>Google review, January 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/gerry-diver.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Gerry Diver</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Prompt and Non-Pushy</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Excellent company to deal with , prompt, good value and non-pushy. They provided the info I needed for my project to continue safely.&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/bernard-hull.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Bernard Hull</strong><span>Google review, January 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/bernard-hull.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Bernard Hull</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Prompt Replies</span><span class="rv-tag">Party Wall</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;Lenio Party Walls have been efficient in working with multiple parties in order to sort everything out for us. They have been prompt with replies no matter how late we have either emailed or texted.<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> This process has moved along seamlessly as there is a great team working to make sure everything is processed in a timely manner and accurately which gives me a lot of reassurance in the quality of work that is being provided.</span><span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;Lenio Party Walls have been efficient in working with multiple parties in order to sort everything out for us. They have been prompt with replies no matter how late we have either emailed or texted.<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> This process has moved along seamlessly as there is a great team working to make sure everything is processed in a timely manner and accurately which gives me a lot of reassurance in the quality of work that is being provided.</span><span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kandiah-kunalan.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kandiah Kunalan</strong><span>Google review, July 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kandiah-kunalan.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kandiah Kunalan</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
           </ul>
         </div>
@@ -357,43 +349,43 @@
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Urgent, Detailed Report</span><span class="rv-tag">Structural Survey</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;I am extremely satisfied with the structural engineer’s report. It was highly professional, clear, and a true reflection of the property’s condition. The inspection was carried out promptly, and the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> report was delivered as a matter of urgency without compromising on quality or detail. I would highly recommend their services to anyone needing a reliable and efficient structural assessment.</span><span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;I am extremely satisfied with the structural engineer’s report. It was highly professional, clear, and a true reflection of the property’s condition. The inspection was carried out promptly, and the<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> report was delivered as a matter of urgency without compromising on quality or detail. I would highly recommend their services to anyone needing a reliable and efficient structural assessment.</span><span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kannan-sri.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kannan Sri</strong><span>Google review, April 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kannan-sri.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kannan Sri</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Calm, Impartial Expert</span><span class="rv-tag">Party Wall</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;I had an excellent experience working with Lenio Group, particularly Easwaran, on my party wall agreement. From start to finish, he was friendly, approachable, and incredibly professional. He took<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> the time to explain the party wall process in a way that was easy to understand, kept everything moving smoothly, and was always quick to respond to any questions. Most importantly, his expertise and calm, impartial approach made what could have been a stressful situation feel straightforward and well managed. I really appreciated his support throughout and wouldn't hesitate to recommend Lenio Group to anyone looking for a trustworthy and knowledgeable party wall surveyor.</span><span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;I had an excellent experience working with Lenio Group, particularly Easwaran, on my party wall agreement. From start to finish, he was friendly, approachable, and incredibly professional. He took<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> the time to explain the party wall process in a way that was easy to understand, kept everything moving smoothly, and was always quick to respond to any questions. Most importantly, his expertise and calm, impartial approach made what could have been a stressful situation feel straightforward and well managed. I really appreciated his support throughout and wouldn't hesitate to recommend Lenio Group to anyone looking for a trustworthy and knowledgeable party wall surveyor.</span><span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/mohan-pillai.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>mohan pillai</strong><span>Google review, July 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/mohan-pillai.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>mohan pillai</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Never Had to Chase</span><span class="rv-tag">Structural Design</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;LENIO Consultants Ltd have been incredibly helpful. I loved how they provided expert suggestions while always respecting our own wishes—they never overlooked what we actually wanted. Their<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> communication was swift, and I never had to chase them for drawings or submissions. I’d highly recommend them to friends and family!</span><span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;LENIO Consultants Ltd have been incredibly helpful. I loved how they provided expert suggestions while always respecting our own wishes—they never overlooked what we actually wanted. Their<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> communication was swift, and I never had to chase them for drawings or submissions. I’d highly recommend them to friends and family!</span><span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/mary-sepamalai.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Mary Sepamalai</strong><span>Google review, December 2025</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/mary-sepamalai.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Mary Sepamalai</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Council Permission Secured</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <blockquote class="rv-quote"><p>&ldquo;Lenio consultants from start to finish had amazing service. They were able to get permission from Hillingdon council to extend our property 6m which is usually difficult to get. Great and professional service&rdquo;</p></blockquote>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kathiramu-arumukasamy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kathiramu Arumukasamy</strong><span>Google review, November 2025</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/kathiramu-arumukasamy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Kathiramu Arumukasamy</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Master of Structures</span><span class="rv-tag">Structural Design</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;Excellent structural design company with a very professional team. A special mention to Easan, who is truly a master of structures. His technical knowledge, clear communication, and attention to<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> detail are outstanding. The work was delivered on time, and he was extremely flexible and supportive with all types of contractors. Highly recommended for quality, reliability, and professionalism.</span><span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;Excellent structural design company with a very professional team. A special mention to Easan, who is truly a master of structures. His technical knowledge, clear communication, and attention to<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> detail are outstanding. The work was delivered on time, and he was extremely flexible and supportive with all types of contractors. Highly recommended for quality, reliability, and professionalism.</span><span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/ari-jatheeswaran.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Ari Jatheeswaran</strong><span>Google review, January 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/ari-jatheeswaran.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Ari Jatheeswaran</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
             <li class="rv-card">
               <p class="rv-top"><span class="rv-hl">Smooth, Well Managed</span></p>
               <p class="stars rv-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-              <blockquote class="rv-quote rv-long"><p>&ldquo;Very happy with the service provided by LENIO Consultants. The team was professional, responsive and always quick to respond to any questions or queries. The quality of the work was excellent, and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> the whole process was smooth and well managed from start to finish.</span></p><p class="rv-rest-p">Highly recommended for their professionalism, prompt communication and quality of work.<span class="rv-end">&rdquo;</span></p></blockquote>
+              <blockquote class="rv-quote"><p>&ldquo;Very happy with the service provided by LENIO Consultants. The team was professional, responsive and always quick to respond to any questions or queries. The quality of the work was excellent, and<span class="rv-dots" aria-hidden="true">&hellip;</span><span class="rv-rest"> the whole process was smooth and well managed from start to finish.</span></p><p class="rv-rest-p">Highly recommended for their professionalism, prompt communication and quality of work.<span class="rv-end">&rdquo;</span></p></blockquote>
               <button class="rv-toggle" type="button" aria-expanded="true" hidden>Read less</button>
-              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/vigikaran-vijayaratnam.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Vigikaran Vijayaratnam</strong><span>Google review, September 2026</span></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
+              <p class="rv-by"><img class="rv-face" src="assets/img/reviews/vigikaran-vijayaratnam.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="rv-who"><strong>Vigikaran Vijayaratnam</strong></span><img class="rv-g" src="assets/img/google-g.svg" width="20" height="20" alt="" loading="lazy"></p>
             </li>
           </ul>
         </div>
@@ -408,7 +400,6 @@
     </div>
   </section>
 
-  <!-- 7. RECENT PROJECTS: 6 real projects, 3 across in 2 rows (Praveen) from leniogroup.com (research/projects/projects.json), photos cropped 4:3. Text written close to the old site, not copied. -->
   <section class="section section-warm" aria-labelledby="projects-h">
     <div class="container">
       <div class="section-head section-head-center">
@@ -467,8 +458,7 @@
       </div>
       <p class="more more-center"><a class="btn btn-brand" href="projects/">See all projects</a></p>
     </div>
-    <!-- 7b. WHO WE WORK WITH and SECTORS, inside the projects section under a divider (Praveen, 6 Dec 2026).
-         Wording close to lenioconsultants.co.uk/services ("Who We Work With", "Sectors We Work In"). -->
+
     <div class="container" role="region" aria-labelledby="work-h">
       <hr class="divider">
       <div class="split split-top work-split">
@@ -494,9 +484,6 @@
     </div>
   </section>
 
-  <!-- 8. WHY CHOOSE LENIO GROUP (Praveen, 5 Dec): dark section with the reasons and the ICE and CABE credentials, after the
-       projects and before the process. Points and wording from lenioconsultants.co.uk ("Why Choose Lenio?", "Accreditation");
-       logos from that site (research/credentials/). -->
   <section class="section section-dark why-choose" aria-labelledby="choose-h">
     <div class="container split why-choose-split">
       <div class="why-choose-intro">
@@ -520,11 +507,8 @@
     </div>
   </section>
 
-  <!-- 9. THE PROCESS (Praveen, 5 Dec): white, two columns like the lenioconsultants.co.uk "Clear Steps, Less Uncertainty" block.
-       Left: heading, intro, a real site photo (Aylward Road SW20, leniogroup.com). Right: 5 numbered steps on a line.
-       Wording written close to lenioconsultants.co.uk, not copied. -->
   <section class="section" aria-labelledby="how-h">
-    <div class="container split split-top process-split">
+    <div class="container split split-top">
       <div class="process-intro">
         <h2 id="how-h">Clear Steps, Less Uncertainty</h2>
         <p class="intro">From the first enquiry to building control sign-off, Lenio Group manages every stage, keeping you informed and your project moving.</p>
@@ -538,7 +522,7 @@
         <li><h3>You Receive <span class="nowrap">Build-Ready</span> Documents</h3><p>Clear drawings and calculations ready for building control, or a survey report that is easy to follow, ready for the next stage of your project.</p></li>
       </ol>
     </div>
-    <!-- Under both columns, centred (Praveen): the same 3 figures as the reviews stats row, then the button. -->
+
     <div class="container">
       <ul class="rv-stats">
         <li><strong>5.0 <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong><span>Google Rating</span></li>
@@ -549,9 +533,6 @@
     </div>
   </section>
 
-  <!-- 10. AREAS (Praveen, 5 Dec): South London only. Paper background, the map behind the content on the right (from 64em).
-       The eight South London boroughs we cover are red and turn blue on hover (or when their pill is hovered); neighbours white.
-       Croydon office pin and tooltip (address, phone, email). Map built by research/scripts/build-south-map.py (ONS, OGL). -->
   <section class="section section-warm areas" aria-labelledby="areas-h">
     <div class="container">
       <div class="areas-copy">
@@ -611,9 +592,9 @@
             <div class="map-tip" id="office-tip" style="--x:48.97%;--y:58.72%">
               <p class="map-tip-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg>Lenio Group, Croydon office</p>
               <ul class="map-tip-list">
-                <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><address>5a-7a St. James&rsquo;s Road<br>Croydon, CR0 2SB</address></li>
-                <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+442045588272">+44 20 4558 8272</a></li>
-                <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:admin@leniogroup.com">admin@leniogroup.com</a></li>
+                <li><svg class="icon icon-solid" viewBox="0 0 293.334 293.334" aria-hidden="true"><path d="M146.667,0C94.903,0,52.946,41.957,52.946,93.721c0,22.322,7.849,42.789,20.891,58.878 c4.204,5.178,11.237,13.331,14.903,18.906c21.109,32.069,48.19,78.643,56.082,116.864c1.354,6.527,2.986,6.641,4.743,0.212 c5.629-20.609,20.228-65.639,50.377-112.757c3.595-5.619,10.884-13.483,15.409-18.379c6.554-7.098,12.009-15.224,16.154-24.084 c5.651-12.086,8.882-25.466,8.882-39.629C240.387,41.962,198.43,0,146.667,0z M146.667,144.358 c-28.892,0-52.313-23.421-52.313-52.313c0-28.887,23.421-52.307,52.313-52.307s52.313,23.421,52.313,52.307 C198.98,120.938,175.559,144.358,146.667,144.358z"/><circle cx="146.667" cy="90.196" r="21.756"/></svg><address>5a-7a St. James&rsquo;s Road<br>Croydon, CR0 2SB</address></li>
+                <li><svg class="icon icon-solid" viewBox="4.5 4.5 23 23" aria-hidden="true"><path d="M11.748 5.773S11.418 5 10.914 5c-.496 0-.754.229-.926.387S6.938 7.91 6.938 7.91s-.837.731-.773 2.106c.054 1.375.323 3.332 1.719 6.058 1.386 2.72 4.855 6.876 7.047 8.337 0 0 2.031 1.558 3.921 2.191.549.173 1.647.398 1.903.398.26 0 .719 0 1.246-.385.536-.389 3.543-2.807 3.543-2.807s.736-.665-.119-1.438c-.859-.773-3.467-2.492-4.025-2.944-.559-.459-1.355-.257-1.699.054-.343.313-.956.828-1.031.893-.112.086-.419.365-.763.226-.438-.173-2.234-1.148-3.899-3.426-1.655-2.276-1.837-3.02-2.084-3.824a.56.56 0 0 1 .225-.657c.248-.172 1.161-.933 1.161-.933s.591-.583.344-1.27-1.906-4.716-1.906-4.716z"/></svg><a href="tel:+442045588272">+44 20 4558 8272</a></li>
+                <li><svg class="icon icon-solid" viewBox="0 8 64 48" aria-hidden="true"><path d="M43.416,35.812c-0.448-0.322-0.55-0.947-0.228-1.396c0.321-0.448,0.947-0.55,1.396-0.228L64,48.168V15.475 L32.597,38.803C32.419,38.935,32.21,39,32,39s-0.419-0.065-0.597-0.197L0,15.475v32.693l19.416-13.979 c0.449-0.321,1.073-0.22,1.396,0.228c0.322,0.448,0.221,1.073-0.228,1.396L0,50.632V52c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4 v-1.368L43.416,35.812z"/><path d="M32,36.754l32-23.771V12c0-2.211-1.789-4-4-4H4c-2.211,0-4,1.789-4,4v0.982L32,36.754z"/></svg><a href="mailto:admin@leniogroup.com">admin@leniogroup.com</a></li>
               </ul>
               <a class="map-tip-go" href="https://maps.app.goo.gl/5YUa3mRXdm8UYKm6A" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
@@ -630,23 +611,21 @@
         <div class="areas-ask">
           <p>If you don&rsquo;t see your location, feel free to reach out. We are happy to help anywhere in London.</p>
           <ul class="ask-links">
-            <li><a class="btn btn-brand" href="tel:+442045588272"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+44 20 4558 8272</a></li>
-            <li><a class="btn btn-outline" href="mailto:admin@leniogroup.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>admin@leniogroup.com</a></li>
+            <li><a class="btn btn-brand" href="tel:+442045588272"><svg class="icon icon-solid" viewBox="4.5 4.5 23 23" aria-hidden="true"><path d="M11.748 5.773S11.418 5 10.914 5c-.496 0-.754.229-.926.387S6.938 7.91 6.938 7.91s-.837.731-.773 2.106c.054 1.375.323 3.332 1.719 6.058 1.386 2.72 4.855 6.876 7.047 8.337 0 0 2.031 1.558 3.921 2.191.549.173 1.647.398 1.903.398.26 0 .719 0 1.246-.385.536-.389 3.543-2.807 3.543-2.807s.736-.665-.119-1.438c-.859-.773-3.467-2.492-4.025-2.944-.559-.459-1.355-.257-1.699.054-.343.313-.956.828-1.031.893-.112.086-.419.365-.763.226-.438-.173-2.234-1.148-3.899-3.426-1.655-2.276-1.837-3.02-2.084-3.824a.56.56 0 0 1 .225-.657c.248-.172 1.161-.933 1.161-.933s.591-.583.344-1.27-1.906-4.716-1.906-4.716z"/></svg>+44 20 4558 8272</a></li>
+            <li><a class="btn btn-outline" href="mailto:admin@leniogroup.com"><svg class="icon icon-solid" viewBox="0 8 64 48" aria-hidden="true"><path d="M43.416,35.812c-0.448-0.322-0.55-0.947-0.228-1.396c0.321-0.448,0.947-0.55,1.396-0.228L64,48.168V15.475 L32.597,38.803C32.419,38.935,32.21,39,32,39s-0.419-0.065-0.597-0.197L0,15.475v32.693l19.416-13.979 c0.449-0.321,1.073-0.22,1.396,0.228c0.322,0.448,0.221,1.073-0.228,1.396L0,50.632V52c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4 v-1.368L43.416,35.812z"/><path d="M32,36.754l32-23.771V12c0-2.211-1.789-4-4-4H4c-2.211,0-4,1.789-4,4v0.982L32,36.754z"/></svg>admin@leniogroup.com</a></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 11. QUESTIONS (Praveen, 5 Dec): how working with Lenio goes. The "Do I need..." search questions go on the service pages
-       (research/search/common-questions.md). Answers written close to lenioconsultants.co.uk. -->
   <section class="section" aria-labelledby="faq-h">
     <div class="container faq-split">
       <div class="section-head faq-head">
         <h2 id="faq-h">Common Questions</h2>
       </div>
       <div class="faq-main">
-      <div class="faq-body">
+      <div>
       <div class="faq">
         <details open>
           <summary>How do I get a quote?</summary>
@@ -683,7 +662,7 @@
       </div>
       </div>
       </div>
-      <!-- Portfolio download (Praveen, 5 Dec): the Structural Design Portfolio PDF, "2025" removed from the cover. Photo: Chipstead project. -->
+
       <aside class="portfolio-card" aria-labelledby="portfolio-h">
         <div class="portfolio-media">
           <img class="portfolio-img" src="assets/img/projects/chipstead-cr5-3ll.webp" srcset="assets/img/projects/chipstead-cr5-3ll-600.webp 600w, assets/img/projects/chipstead-cr5-3ll.webp 960w" sizes="(min-width:90em) 26rem, (min-width:64em) 30vw, 100vw" width="960" height="720" alt="Chipstead, CR5: the rear of a detached house and its garden, where Lenio designed a rear and side extension" loading="lazy" decoding="async">
@@ -697,7 +676,6 @@
     </div>
   </section>
 
-  <!-- 12. CONTACT (Praveen, 5 Dec): divider line, then one block: navy panel (heading, intro, contact rows) and the form on paper. -->
   <section class="section section-ruled" id="quote" aria-labelledby="quote-h">
     <div class="container">
       <div class="quote-block">
@@ -705,48 +683,30 @@
           <h2 id="quote-h">Share Your Project Details</h2>
           <p class="intro">Tell us about your project. We will reply with the next steps.</p>
           <ul class="quote-contacts">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><span class="visually-hidden">Phone: </span><a href="tel:+442045588272">+44 20 4558 8272</a></span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3.2 3z"/><path d="M9 8.5c-.3 3.3 3.2 6.8 6.5 6.5l.8-1.7-2-1-.9.9a4.5 4.5 0 0 1-2.1-2.1l.9-.9-1-2z"/></svg><span><span class="visually-hidden">WhatsApp: </span><a href="https://wa.me/447831199962" target="_blank" rel="noopener">+44 78 3119 9962<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg><span><span class="visually-hidden">Email: </span><a href="mailto:admin@leniogroup.com">admin@leniogroup.com</a></span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span class="visually-hidden">Office: </span><a href="https://maps.app.goo.gl/5YUa3mRXdm8UYKm6A" target="_blank" rel="noopener">5a-7a St. James&rsquo;s Road, Croydon, CR0 2SB<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+            <li><svg class="icon icon-solid" viewBox="4.5 4.5 23 23" aria-hidden="true"><path d="M11.748 5.773S11.418 5 10.914 5c-.496 0-.754.229-.926.387S6.938 7.91 6.938 7.91s-.837.731-.773 2.106c.054 1.375.323 3.332 1.719 6.058 1.386 2.72 4.855 6.876 7.047 8.337 0 0 2.031 1.558 3.921 2.191.549.173 1.647.398 1.903.398.26 0 .719 0 1.246-.385.536-.389 3.543-2.807 3.543-2.807s.736-.665-.119-1.438c-.859-.773-3.467-2.492-4.025-2.944-.559-.459-1.355-.257-1.699.054-.343.313-.956.828-1.031.893-.112.086-.419.365-.763.226-.438-.173-2.234-1.148-3.899-3.426-1.655-2.276-1.837-3.02-2.084-3.824a.56.56 0 0 1 .225-.657c.248-.172 1.161-.933 1.161-.933s.591-.583.344-1.27-1.906-4.716-1.906-4.716z"/></svg><span><span class="visually-hidden">Phone: </span><a href="tel:+442045588272">+44 20 4558 8272</a></span></li>
+            <li><svg class="icon icon-solid" viewBox="0 0 30.667 30.667" aria-hidden="true"><path d="M30.667,14.939c0,8.25-6.74,14.938-15.056,14.938c-2.639,0-5.118-0.675-7.276-1.857L0,30.667l2.717-8.017 c-1.37-2.25-2.159-4.892-2.159-7.712C0.559,6.688,7.297,0,15.613,0C23.928,0.002,30.667,6.689,30.667,14.939z M15.61,2.382 c-6.979,0-12.656,5.634-12.656,12.56c0,2.748,0.896,5.292,2.411,7.362l-1.58,4.663l4.862-1.545c2,1.312,4.393,2.076,6.963,2.076 c6.979,0,12.658-5.633,12.658-12.559C28.27,8.016,22.59,2.382,15.61,2.382z M23.214,18.38c-0.094-0.151-0.34-0.243-0.708-0.427 c-0.367-0.184-2.184-1.069-2.521-1.189c-0.34-0.123-0.586-0.185-0.832,0.182c-0.243,0.367-0.951,1.191-1.168,1.437 c-0.215,0.245-0.43,0.276-0.799,0.095c-0.369-0.186-1.559-0.57-2.969-1.817c-1.097-0.972-1.838-2.169-2.052-2.536 c-0.217-0.366-0.022-0.564,0.161-0.746c0.165-0.165,0.369-0.428,0.554-0.643c0.185-0.213,0.246-0.364,0.369-0.609 c0.121-0.245,0.06-0.458-0.031-0.643c-0.092-0.184-0.829-1.984-1.138-2.717c-0.307-0.732-0.614-0.611-0.83-0.611 c-0.215,0-0.461-0.03-0.707-0.03S9.897,8.215,9.56,8.582s-1.291,1.252-1.291,3.054c0,1.804,1.321,3.543,1.506,3.787 c0.186,0.243,2.554,4.062,6.305,5.528c3.753,1.465,3.753,0.976,4.429,0.914c0.678-0.062,2.184-0.885,2.49-1.739 C23.307,19.268,23.307,18.533,23.214,18.38z"/></svg><span><span class="visually-hidden">WhatsApp: </span><a href="https://wa.me/447831199962" target="_blank" rel="noopener">+44 78 3119 9962<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+            <li><svg class="icon icon-solid" viewBox="0 8 64 48" aria-hidden="true"><path d="M43.416,35.812c-0.448-0.322-0.55-0.947-0.228-1.396c0.321-0.448,0.947-0.55,1.396-0.228L64,48.168V15.475 L32.597,38.803C32.419,38.935,32.21,39,32,39s-0.419-0.065-0.597-0.197L0,15.475v32.693l19.416-13.979 c0.449-0.321,1.073-0.22,1.396,0.228c0.322,0.448,0.221,1.073-0.228,1.396L0,50.632V52c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4 v-1.368L43.416,35.812z"/><path d="M32,36.754l32-23.771V12c0-2.211-1.789-4-4-4H4c-2.211,0-4,1.789-4,4v0.982L32,36.754z"/></svg><span><span class="visually-hidden">Email: </span><a href="mailto:admin@leniogroup.com">admin@leniogroup.com</a></span></li>
+            <li><svg class="icon icon-solid" viewBox="0 0 293.334 293.334" aria-hidden="true"><path d="M146.667,0C94.903,0,52.946,41.957,52.946,93.721c0,22.322,7.849,42.789,20.891,58.878 c4.204,5.178,11.237,13.331,14.903,18.906c21.109,32.069,48.19,78.643,56.082,116.864c1.354,6.527,2.986,6.641,4.743,0.212 c5.629-20.609,20.228-65.639,50.377-112.757c3.595-5.619,10.884-13.483,15.409-18.379c6.554-7.098,12.009-15.224,16.154-24.084 c5.651-12.086,8.882-25.466,8.882-39.629C240.387,41.962,198.43,0,146.667,0z M146.667,144.358 c-28.892,0-52.313-23.421-52.313-52.313c0-28.887,23.421-52.307,52.313-52.307s52.313,23.421,52.313,52.307 C198.98,120.938,175.559,144.358,146.667,144.358z"/><circle cx="146.667" cy="90.196" r="21.756"/></svg><span><span class="visually-hidden">Office: </span><a href="https://maps.app.goo.gl/5YUa3mRXdm8UYKm6A" target="_blank" rel="noopener">5a-7a St. James&rsquo;s Road, Croydon, CR0 2SB<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
           </ul>
         </div>
-        <!-- Form destination (Praveen, 5 Dec): every request goes to info@leniogroup.com and admin@leniogroup.com. Sending (form handler on Hostinger) not built yet. -->
-        <form class="form quote-form" action="#" method="post">
-          <p class="quote-form-title full">Tell us about your project</p>
-          <div class="field"><label for="q-first">First Name <span class="req" aria-hidden="true">*</span></label><input class="input" id="q-first" name="first_name" autocomplete="given-name" required></div>
-          <div class="field"><label for="q-last">Last Name <span class="req" aria-hidden="true">*</span></label><input class="input" id="q-last" name="last_name" autocomplete="family-name" required></div>
-          <div class="field"><label for="q-email">Email Address <span class="req" aria-hidden="true">*</span></label><input class="input" id="q-email" name="email" type="email" autocomplete="email" spellcheck="false" required></div>
-          <div class="field"><label for="q-phone">Phone Number <span class="req" aria-hidden="true">*</span></label><input class="input" id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-          <div class="field full"><label for="q-service">How Can We Help You? <span class="req" aria-hidden="true">*</span></label>
-            <select class="input" id="q-service" name="service" required>
-              <option value="">Choose a service</option>
-              <option>Structural Design</option>
-              <option>Structural Survey</option>
-              <option>Party Wall Survey</option>
-              <option>Rebar Detailing</option>
-              <option>Not sure yet</option>
-            </select></div>
-          <div class="field full"><label for="q-message">Share Project Details <span class="req" aria-hidden="true">*</span></label><textarea class="input" id="q-message" name="message" required></textarea></div>
-          <div class="full quote-submit"><button class="btn btn-primary" type="submit">Request a Quote</button>
-            <p class="note">Fields marked <span class="req">*</span> are required. We use your details only to reply to this request. <a href="privacy-policy/">Privacy policy</a></p></div>
-        </form>
+
+        <div class="quote-form-slot" data-quote-form data-title="Tell us about your project">
+          <p class="quote-form-title">Tell us about your project</p>
+          <p class="note">Call us on <a href="tel:+442045588272">+44 20 4558 8272</a> or email <a href="mailto:admin@leniogroup.com">admin@leniogroup.com</a>.</p>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============ ACTION BAR (phones and tablets, every page): Call, WhatsApp, Request a Quote stay in reach while the header is hidden.
-     site.js shows it once the hero button has scrolled away and hides it over the Request a Quote section. ============ -->
 <nav class="action-bar" aria-label="Contact Lenio Group">
-  <a class="action-link" href="tel:+442045588272"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
-  <a class="action-link" href="https://wa.me/447831199962" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3.2 3z"/><path d="M9 8.5c-.3 3.3 3.2 6.8 6.5 6.5l.8-1.7-2-1-.9.9a4.5 4.5 0 0 1-2.1-2.1l.9-.9-1-2z"/></svg>WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+  <a class="action-link" href="tel:+442045588272"><svg class="icon icon-solid" viewBox="4.5 4.5 23 23" aria-hidden="true"><path d="M11.748 5.773S11.418 5 10.914 5c-.496 0-.754.229-.926.387S6.938 7.91 6.938 7.91s-.837.731-.773 2.106c.054 1.375.323 3.332 1.719 6.058 1.386 2.72 4.855 6.876 7.047 8.337 0 0 2.031 1.558 3.921 2.191.549.173 1.647.398 1.903.398.26 0 .719 0 1.246-.385.536-.389 3.543-2.807 3.543-2.807s.736-.665-.119-1.438c-.859-.773-3.467-2.492-4.025-2.944-.559-.459-1.355-.257-1.699.054-.343.313-.956.828-1.031.893-.112.086-.419.365-.763.226-.438-.173-2.234-1.148-3.899-3.426-1.655-2.276-1.837-3.02-2.084-3.824a.56.56 0 0 1 .225-.657c.248-.172 1.161-.933 1.161-.933s.591-.583.344-1.27-1.906-4.716-1.906-4.716z"/></svg>Call</a>
+  <a class="action-link" href="https://wa.me/447831199962" target="_blank" rel="noopener"><svg class="icon icon-solid" viewBox="0 0 30.667 30.667" aria-hidden="true"><path d="M30.667,14.939c0,8.25-6.74,14.938-15.056,14.938c-2.639,0-5.118-0.675-7.276-1.857L0,30.667l2.717-8.017 c-1.37-2.25-2.159-4.892-2.159-7.712C0.559,6.688,7.297,0,15.613,0C23.928,0.002,30.667,6.689,30.667,14.939z M15.61,2.382 c-6.979,0-12.656,5.634-12.656,12.56c0,2.748,0.896,5.292,2.411,7.362l-1.58,4.663l4.862-1.545c2,1.312,4.393,2.076,6.963,2.076 c6.979,0,12.658-5.633,12.658-12.559C28.27,8.016,22.59,2.382,15.61,2.382z M23.214,18.38c-0.094-0.151-0.34-0.243-0.708-0.427 c-0.367-0.184-2.184-1.069-2.521-1.189c-0.34-0.123-0.586-0.185-0.832,0.182c-0.243,0.367-0.951,1.191-1.168,1.437 c-0.215,0.245-0.43,0.276-0.799,0.095c-0.369-0.186-1.559-0.57-2.969-1.817c-1.097-0.972-1.838-2.169-2.052-2.536 c-0.217-0.366-0.022-0.564,0.161-0.746c0.165-0.165,0.369-0.428,0.554-0.643c0.185-0.213,0.246-0.364,0.369-0.609 c0.121-0.245,0.06-0.458-0.031-0.643c-0.092-0.184-0.829-1.984-1.138-2.717c-0.307-0.732-0.614-0.611-0.83-0.611 c-0.215,0-0.461-0.03-0.707-0.03S9.897,8.215,9.56,8.582s-1.291,1.252-1.291,3.054c0,1.804,1.321,3.543,1.506,3.787 c0.186,0.243,2.554,4.062,6.305,5.528c3.753,1.465,3.753,0.976,4.429,0.914c0.678-0.062,2.184-0.885,2.49-1.739 C23.307,19.268,23.307,18.533,23.214,18.38z"/></svg>WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
   <a class="btn btn-primary action-quote" href="#quote">Request a Quote</a>
 </nav>
 <button class="to-top" type="button" aria-label="Back to top" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 
-<!-- ============ FOOTER (placeholder for now) ============ -->
 <footer class="site-footer">
   <div class="footer-main">
     <div class="container" id="footer-nav">
@@ -755,8 +715,9 @@
         <li><a href="services/">Services</a></li>
         <li><a href="projects/">Projects</a></li>
         <li><a href="areas/london/">Areas</a></li>
-        <li><a href="about-us/">About</a></li>
+        <li><a href="about-us/">About Us</a></li>
         <li><a href="blog/">Guides</a></li>
+        <li><a href="contact-us/">Contact Us</a></li>
         <li><a href="contact-us/">Request a Quote</a></li>
       </ul>
     </div>
@@ -765,7 +726,6 @@
     <div class="container"><p>© <span data-year>2026</span> Lenio Group All Rights Reserved</p></div>
   </div>
 </footer>
-<!-- ============ END FOOTER ============ -->
 
 <script src="assets/js/site.js" defer></script>
 </body>

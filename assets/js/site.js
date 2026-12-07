@@ -1,8 +1,6 @@
-/* Lenio site script. The site works without it: the menu button then jumps to the footer links.
-   With it: the phone menu opens in place and the copyright year stays current. */
 (function () {
-  var SELF = document.currentScript;  /* this file's address: Lenis sits next to it in vendor/ */
-  /* Hero photos fade in once downloaded (CSS, only with .reveal-on) */
+  var SELF = document.currentScript;
+
   document.querySelectorAll('.tile img, .page-hero-media img').forEach(function (img) {
     var shown = function () { img.classList.add('is-loaded'); };
     if (img.complete && img.naturalWidth) shown(); else { img.addEventListener('load', shown); img.addEventListener('error', shown); }
@@ -25,8 +23,7 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) setMenu(false); });
     wide.addEventListener('change', function () { setMenu(false); });
   }
-  /* Header hides while scrolling down the page and slides back in on any scroll up
-     (and always at the top). It never hides while the menu is open or while a header link has keyboard focus. */
+
   var header = document.querySelector('.site-header'), topbar = document.querySelector('.topbar');
   if (header) {
     var lastY = window.scrollY, ticking = false, NUDGE = 8;
@@ -34,7 +31,7 @@
     var update = function () {
       ticking = false;
       var y = Math.max(0, window.scrollY), moved = y - lastY;
-      header.classList.toggle('is-stuck', y > (topbar ? topbar.offsetHeight : 0));  /* line and shadow only while stuck to the top (Praveen, 6 Dec) */
+      header.classList.toggle('is-stuck', y > (topbar ? topbar.offsetHeight : 0));
       var past = y > (topbar ? topbar.offsetHeight : 0) + header.offsetHeight;
       if (!past) { show(); lastY = y; return; }
       if (Math.abs(moved) < NUDGE) return;
@@ -46,17 +43,12 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     header.addEventListener('focusin', show);
-    update();  /* a page opened part-way down starts with the right state */
+    update();
   }
 
-  /* Phone sliders (hero photos, recent projects; the reviews use the same timing): start moving as soon as they are on
-     screen, glide to the next card, then loop. One timing for all (Praveen, 6 Dec: 1.5s / 4s felt very slow on phones):
-     each move glides over 0.7s and a new card arrives every 3.5s. Dots under the projects and reviews rows (Praveen, 6 Dec).
-     Rests after a touch or swipe; stops off screen or in a hidden tab; never runs when reduced motion is on.
-     Tablet and up: no slideshow. */
   var SLIDE_GLIDE_MS = 700, SLIDE_STEP_MS = 3500, SLIDE_REST_MS = 6000;
   var slideStill = window.matchMedia('(prefers-reduced-motion: reduce)');
-  /* Glide a row to a scroll position (ease-in-out). Snapping is off during the glide so it cannot jump ahead. */
+
   var glideTo = function (row, to, stopped, done) {
     var from = row.scrollLeft, start = null;
     row.style.scrollSnapType = 'none';
@@ -71,9 +63,7 @@
     };
     window.requestAnimationFrame(frame);
   };
-  /* Endless loop (Praveen, 6 Dec): a hidden, inert copy of the row's cards goes after the last card. The row glides on
-     into the copy and, once the copy of the first card is in place, jumps back to the real first card without a visible
-     change. A swipe that ends in the copy is moved back the same way. CSS hides the copies where the row is not a slider. */
+
   var loopRow = function (row, items) {
     if (!row || items.length < 2) return;
     items.forEach(function (item) {
@@ -84,7 +74,7 @@
       copy.removeAttribute('id');
       copy.querySelectorAll('img').forEach(function (im) {
         im.removeAttribute('fetchpriority'); im.setAttribute('loading', 'lazy');
-        var shown = function () { im.classList.add('is-loaded'); };  /* hero photos fade in once downloaded, copies too */
+        var shown = function () { im.classList.add('is-loaded'); };
         if (im.complete && im.naturalWidth) shown(); else { im.addEventListener('load', shown); im.addEventListener('error', shown); }
       });
       row.appendChild(copy);
@@ -99,7 +89,7 @@
     if ('onscrollend' in window) row.addEventListener('scrollend', settle);
     else { var wait; row.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(settle, 150); }, { passive: true }); }
   };
-  /* Glide one card on: into the loop copy (then back to the start unseen), or, for a row without a loop, back to 0 at the end. */
+
   var stepOn = function (row, step, stopped) {
     if (row.loopLength) {
       var len = row.loopLength();
@@ -131,8 +121,7 @@
     when.addEventListener('change', setup); slideStill.addEventListener('change', setup);
     setup();
   };
-  /* Dots under a swipe row: the current card shows as a longer dash. Tappable when every dot can have a 24px target
-     (projects); position only when there are too many for that (18 reviews), where swiping does the moving. */
+
   var addDots = function (row, items, cls, label, tappable) {
     if (!row || items.length < 2) return;
     var nav = document.createElement('div');
@@ -146,7 +135,7 @@
         d.type = 'button';
         d.setAttribute('aria-label', 'Show ' + (i + 1) + ' of ' + items.length);
         d.addEventListener('click', function () {
-          row.dispatchEvent(new Event('pointerdown'));  /* the row rests, as after a swipe */
+          row.dispatchEvent(new Event('pointerdown'));
           glideTo(row, at(i), function () { return false; });
         });
       }
@@ -172,7 +161,7 @@
   var phoneOnly = window.matchMedia('(max-width:47.99em)');
   var mosaic = document.querySelector('.mosaic');
   if (mosaic) loopRow(mosaic, Array.prototype.slice.call(mosaic.querySelectorAll('.tile-label')).sort(function (x, y) {
-    return x.classList.contains('tile-end') - y.classList.contains('tile-end');  /* phone order: Loft Conversions last */
+    return x.classList.contains('tile-end') - y.classList.contains('tile-end');
   }));
   if (document.querySelector('.grid-projects')) loopRow(document.querySelector('.grid-projects'), Array.prototype.slice.call(document.querySelectorAll('.grid-projects > .project')));
   autoSlide(mosaic, '.tile-label', phoneOnly);
@@ -180,38 +169,29 @@
   var projectRow = document.querySelector('.grid-projects');
   if (projectRow) addDots(projectRow, Array.prototype.slice.call(projectRow.querySelectorAll('.project:not(.loop-clone)')), 'dots-projects', 'Choose a project', true);
 
-  /* Hero photo zoom: pause it while the photos are off screen, so it costs nothing once you scroll on. */
   if (mosaic && window.IntersectionObserver) {
     new IntersectionObserver(function (e) { mosaic.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(mosaic);
   }
 
-  /* Reviews wall. Laptops and up: each column gets a hidden copy of its cards so the CSS loop is seamless,
-     then .is-moving starts the slow up/down scroll. Phones and tablets: the row glides to the next card every
-     few seconds. Laptops: only the column under the mouse or with keyboard focus stops (CSS). Phones: the row stops on touch.
-     Both stop off screen and in a hidden tab (no Pause button:
-     Praveen), and never start when reduced motion is on: the reviews then sit still and can be read or swiped by hand. */
+  var rvOpen = function (card, open) {
+    card.querySelector('.rv-quote').classList.toggle('is-short', !open);
+    var t = card.querySelector('.rv-toggle');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.textContent = open ? 'Read less' : 'Read more';
+  };
+  document.querySelectorAll('.rv-card .rv-toggle').forEach(function (t) { t.hidden = false; rvOpen(t.closest('.rv-card'), false); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.rv-toggle'); if (!t) return;
+    var card = t.closest('.rv-card'), open = t.getAttribute('aria-expanded') !== 'true';
+    var id = card.getAttribute('data-rv'), wallOf = card.closest('.rv-wall');
+    (id && wallOf ? wallOf.querySelectorAll('.rv-card[data-rv="' + id + '"]') : [card]).forEach(function (c) { rvOpen(c, open); });
+  });
+
   var wall = document.querySelector('.rv-wall');
   if (wall && window.IntersectionObserver) {
     var big = window.matchMedia('(min-width:64em)'), quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
     var seen = false, restTill = 0, tick = null;
-    /* Read more: long reviews start cut short (the full text is in the HTML for anyone without JS). */
-    var setOpen = function (card, open) {
-      card.querySelector('.rv-quote').classList.toggle('is-short', !open);
-      var t = card.querySelector('.rv-toggle');
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      t.textContent = open ? 'Read less' : 'Read more';
-    };
-    wall.querySelectorAll('.rv-card').forEach(function (card, i) {
-      card.setAttribute('data-rv', i);
-      var t = card.querySelector('.rv-toggle');
-      if (t) { t.hidden = false; setOpen(card, false); }
-    });
-    /* A card and its copy open and close together, so both halves of a column stay the same height and the loop never jumps. */
-    wall.addEventListener('click', function (e) {
-      var t = e.target.closest('.rv-toggle'); if (!t) return;
-      var open = t.getAttribute('aria-expanded') !== 'true', id = t.closest('.rv-card').getAttribute('data-rv');
-      wall.querySelectorAll('.rv-card[data-rv="' + id + '"]').forEach(function (card) { setOpen(card, open); });
-    });
+    wall.querySelectorAll('.rv-card').forEach(function (card, i) { card.setAttribute('data-rv', i); });
     wall.querySelectorAll('.rv-track').forEach(function (track) {
       Array.prototype.slice.call(track.children).forEach(function (card) {
         var copy = card.cloneNode(true);
@@ -247,9 +227,6 @@
     sync();
   }
 
-  /* Process steps: as the page scrolls, a red line grows down the list and each number turns red when the line
-     (75% down the screen, --process-read) reaches it; scrolling back up undoes it. Follows the scroll exactly, no timers.
-     Never runs with reduced motion: then (and without JS) every number is red from the start. */
   var proc = document.querySelector('.process');
   if (proc) {
     var steps = Array.prototype.slice.call(proc.children);
@@ -286,9 +263,6 @@
     pSet();
   }
 
-  /* Area map: the Croydon office tooltip (address, phone, email). Opens while the mouse is over the pin, the tooltip
-     or Croydon itself; a click or tap on the pin (or Croydon) keeps it open until the next tap, Escape or a click elsewhere.
-     Without JS the tooltip simply stays open. */
   var frame = document.querySelector('.map-frame');
   if (frame) {
     var mapPin = frame.querySelector('.map-pin'), tip = document.getElementById('office-tip');
@@ -324,13 +298,11 @@
     });
   }
 
-  /* Action bar (phones and tablets): hidden while the hero button is on screen or still below it, and over the
-     Request a Quote section; shown everywhere else. Without JS (or IntersectionObserver) it simply stays shown. */
   var bar = document.querySelector('.action-bar');
   if (bar && 'IntersectionObserver' in window) {
-    /* Also hidden while the footer is on screen, so the bar never covers it and the page needs no extra space at the
-       bottom for it (Praveen, 6 Dec: the old body padding left a blank strip under the footer). */
-    var heroBtn = document.querySelector('.hero-actions .btn'), quoteSec = document.getElementById('quote'), footer = document.querySelector('.site-footer');
+
+    var heroBtn = document.querySelector('.hero-c .hero-actions .btn'),
+         quoteSec = document.getElementById('quote'), footer = document.querySelector('.site-footer');
     var atHero = !!heroBtn, atQuote = false, atFooter = false;
     var setBar = function () { var hide = atHero || atQuote || atFooter; bar.classList.toggle('is-hidden', hide); bar.inert = hide; };
     var io = new IntersectionObserver(function (entries) {
@@ -347,9 +319,6 @@
     setBar();
   }
 
-  /* Entrance animations (Praveen, 5 Dec: subtle). Marks the parts of every section below the hero; each fades in and
-     rises once as it comes on screen, 80ms apart within a group. Two-column sections: left half from the left, right
-     half from the right (from 64em, set in CSS). The head script only adds .reveal-on when motion is allowed. */
   window.lenioReveal = true;
   var root = document.documentElement;
   if (root.classList.contains('reveal-on')) {
@@ -360,7 +329,7 @@
         el.setAttribute('data-reveal', how);
       });
     };
-    /* halves first, so their insides move with them. Phones: the projects swipe row comes in as one piece */
+
     [['.who-photo', 'left'], ['.who-photo + div', 'right'], ['.why-choose-intro', 'left'], ['.choose-list', 'right'],
      ['.process-intro', 'left'], ['.process', 'right'], ['.areas-copy > :not(.areas-bg)', 'left'], ['.areas-bg', 'right'],
      ['.faq-main', 'left'], ['.portfolio-card', 'right'], ['.team-intro', 'left'], ['.team-case', 'right'], ['.work-main', 'left'], ['.work-sectors', 'right'], ['.quote-panel', 'left'], ['.quote-form', 'right']
@@ -382,14 +351,12 @@
         el.classList.add('is-in');
         var finish = function (e) { if (!e || e.target === el) { el.removeEventListener('transitionend', finish); done(el); } };
         el.addEventListener('transitionend', finish);
-        setTimeout(finish, wait + 1000);  /* in case the transition never runs (hidden tab) */
+        setTimeout(finish, wait + 1000);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('[data-reveal]').forEach(function (el) { revealWatch.observe(el); });
   }
 
-  /* Smooth wheel scrolling on desktop (Praveen, 5 Dec): Lenis, loaded only for a mouse or trackpad and never with
-     reduced motion. Phones keep their own touch scrolling. In-page links glide too, stopping below the header. */
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (finePointer && !calm && SELF && SELF.src) {
@@ -405,9 +372,9 @@
         if (!target) return;
         e.preventDefault();
         var hdr = document.querySelector('.site-header');
-        /* a part still waiting for its entrance sits a little lower (translateY); aim for where it will settle */
+
         var lift = window.DOMMatrixReadOnly ? new DOMMatrixReadOnly(getComputedStyle(target).transform).m42 : 0;
-        /* a section lands flush with the top (the header hides on the way down; its own padding gives the space); anything else clears the header */
+
         var gap = target.tagName === 'SECTION' ? 0 : (hdr ? hdr.offsetHeight : 0) + 16;
         lenis.scrollTo(target, { offset: -gap - lift });
         if (history.pushState) history.pushState(null, '', id);
@@ -416,8 +383,6 @@
     document.head.appendChild(lib);
   }
 
-  /* Back to top (Praveen, 5 Dec): appears once the page has scrolled about one screen, glides back to the top.
-     Hidden and out of the tab order until then. Without scripts it stays hidden. */
   var toTop = document.querySelector('.to-top');
   if (toTop) {
     toTop.hidden = false;
@@ -434,8 +399,185 @@
       if (window.lenioLenis) window.lenioLenis.scrollTo(0);
       else window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
       var logo = document.querySelector('.site-header a');
-      if (logo) logo.focus({ preventScroll: true });  /* keyboard users carry on from the top of the page */
+      if (logo) logo.focus({ preventScroll: true });
     });
+  }
+
+  if (window.HTMLDialogElement && SELF && SELF.src) {
+    var root = SELF.src.replace(/assets\/js\/site\.js(\?.*)?$/, '');
+    var FORM_ID = 'lenio-quote';
+    var CHECKS = {
+      first_name: function (v) { return v ? '' : 'Enter your first name.'; },
+      last_name: function (v) { return v ? '' : 'Enter your last name.'; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address, such as name@example.com.'; },
+      phone: function (v) { return v.replace(/\D/g, '').length >= 10 ? '' : 'Enter a phone number with at least 10 digits, such as 020 4558 8272.'; },
+      service: function (v) { return v ? '' : 'Choose how we can help.'; },
+      message: function (v) { return v.length >= 10 ? '' : 'Tell us a little about your project (at least 10 characters).'; }
+    };
+    var SERVICES = ['Structural Design', 'Structural Survey', 'Party Wall Survey', 'Rebar Detailing', 'Not sure yet'];
+    var req = ' <span class="req" aria-hidden="true">*</span>';
+
+    var formHTML = function (p, cls, title) {
+      return '<form class="' + cls + '" name="' + FORM_ID + '" data-form="' + FORM_ID + '" novalidate>' +
+        (title ? '<p class="quote-form-title full">' + title + '</p>' : '') +
+        '<div class="field"><label for="' + p + '-first">First Name' + req + '</label><input class="input" id="' + p + '-first" name="first_name" autocomplete="given-name" maxlength="60" required></div>' +
+        '<div class="field"><label for="' + p + '-last">Last Name' + req + '</label><input class="input" id="' + p + '-last" name="last_name" autocomplete="family-name" maxlength="60" required></div>' +
+        '<div class="field"><label for="' + p + '-email">Email Address' + req + '</label><input class="input" id="' + p + '-email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="150" required></div>' +
+        '<div class="field"><label for="' + p + '-phone">Phone Number' + req + '</label><input class="input" id="' + p + '-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></div>' +
+        '<div class="field full"><label for="' + p + '-service">How Can We Help You?' + req + '</label><select class="input" id="' + p + '-service" name="service" required><option value="">Choose a service</option>' +
+          SERVICES.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field full"><label for="' + p + '-message">Share Project Details' + req + '</label><textarea class="input" id="' + p + '-message" name="message" maxlength="3000" required></textarea></div>' +
+        '<div class="visually-hidden" aria-hidden="true"><label for="' + p + '-website">Leave this empty</label><input id="' + p + '-website" name="website" tabindex="-1" autocomplete="off"></div>' +
+        '<p class="form-error full" role="alert" hidden></p>' +
+        '<div class="full quote-submit"><button class="btn btn-primary form-send" type="submit">Request a Quote</button>' +
+          '<p class="note">Fields marked <span class="req">*</span> are required. We use your details only to reply to this request. <a href="' + root + 'privacy-policy/">Privacy policy</a></p></div>' +
+      '</form>';
+    };
+    var doneHTML = '<div class="form-done" role="status" tabindex="-1" hidden>' +
+        '<span class="form-done-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>' +
+        '<p class="form-done-title">Your form has been submitted successfully.</p>' +
+        '<p class="form-done-text">Our expert team will get back to you shortly.</p>' +
+      '</div>';
+    var showError = function (input, text) {
+      var id = input.id + '-error', el = document.getElementById(id);
+      if (!text) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); if (el) el.remove(); return; }
+      if (!el) { el = document.createElement('p'); el.className = 'field-error'; el.id = id; input.parentNode.appendChild(el); }
+      el.textContent = text;
+      input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id);
+    };
+
+    var mountForm = function (form, placement, onSent) {
+      var err = form.querySelector('.form-error'), send = form.querySelector('.form-send');
+      var check = function (input) { var t = CHECKS[input.name](input.value.trim()); showError(input, t); return !t; };
+      Object.keys(CHECKS).forEach(function (n) {
+        var input = form.elements[n];
+        input.addEventListener('blur', function () { if (input.value.trim()) check(input); });
+        input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', function () { if (input.getAttribute('aria-invalid')) check(input); });
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        var bad = Object.keys(CHECKS).map(function (n) { return form.elements[n]; }).filter(function (input) { return !check(input); });
+        if (bad.length) { bad[0].focus(); return; }
+        send.disabled = true; send.textContent = 'Sending…';
+        var data = new FormData(form);
+        data.append('form_id', FORM_ID); data.append('placement', placement); data.append('page', location.pathname);
+        fetch(root + 'api/quote.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw j; }); })
+          .then(function () { onSent(); })
+          .catch(function (j) {
+            send.disabled = false; send.textContent = 'Request a Quote';
+            err.textContent = (j && j.error) || 'Your request could not be sent. Please try again, or call us on ';
+            if (!(j && j.error)) { var tel = document.createElement('a'); tel.href = 'tel:+442045588272'; tel.textContent = '+44 20 4558 8272'; err.appendChild(tel); err.appendChild(document.createTextNode('.')); }
+            err.hidden = false;
+          });
+      });
+      return {
+        reset: function () {
+          form.reset(); err.hidden = true; send.disabled = false; send.textContent = 'Request a Quote';
+          Object.keys(CHECKS).forEach(function (n) { showError(form.elements[n], ''); });
+        }
+      };
+    };
+
+    document.querySelectorAll('[data-quote-form]').forEach(function (slot, i) {
+      slot.innerHTML = formHTML('qf' + (i || ''), 'form quote-form', slot.getAttribute('data-title')) + doneHTML;
+      var form = slot.querySelector('form'), done = slot.querySelector('.form-done');
+      slot.classList.add('is-live');
+      mountForm(form, 'page', function () { form.hidden = true; done.hidden = false; done.focus(); });
+    });
+
+    var ICON_X = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var modal = document.createElement('dialog');
+    modal.className = 'quote-modal';
+    modal.setAttribute('aria-labelledby', 'qm-title');
+    modal.innerHTML =
+      '<div class="qm-in">' +
+        '<div class="qm-media">' +
+          '<figure class="qm-ba">' +
+            '<img src="' + root + 'assets/img/quote/stanley-park-road-before-square.webp" width="768" height="768" alt="Before: the back of a bungalow at Stanley Park Road, SM5, with an old timber pergola over the patio" loading="lazy" decoding="async">' +
+            '<span class="qm-tag">Before</span>' +
+            '<div class="qm-ba-after">' +
+              '<img src="' + root + 'assets/img/quote/stanley-park-road-after-square.webp" width="768" height="768" alt="After: the new extension at Stanley Park Road, SM5, its blockwork walls and roof joists built to the Lenio structural design" loading="lazy" decoding="async">' +
+              '<span class="qm-tag">After</span>' +
+            '</div>' +
+            '<span class="qm-ba-line" aria-hidden="true"></span>' +
+            '<span class="qm-ba-handle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>' +
+            '<input class="qm-ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the before and after photos: move left to see more of the after photo">' +
+          '</figure>' +
+        '</div>' +
+        '<div class="qm-body">' +
+          '<button class="qm-close" type="button" aria-label="Close">' + ICON_X + '</button>' +
+          '<div class="qm-step">' +
+            '<h2 class="qm-title" id="qm-title">Request a Quote</h2>' +
+            '<p class="qm-lead">Get a fixed, no‑obligation quote for your project.</p>' +
+            formHTML('qm', 'quote-form qm-form', '') +
+          '</div>' +
+          doneHTML +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    var qStep = modal.querySelector('.qm-step'), qDone = modal.querySelector('.form-done'), qTimer = null;
+    var qForm = modal.querySelector('form');
+    var qApi = mountForm(qForm, 'popup', function () {
+      qStep.hidden = true; qDone.hidden = false; qDone.focus();
+      qTimer = setTimeout(function () { modal.close(); }, 6000);
+    });
+    var reset = function () { clearTimeout(qTimer); qApi.reset(); qStep.hidden = false; qDone.hidden = true; };
+
+    var ba = modal.querySelector('.qm-ba'), baRange = modal.querySelector('.qm-ba-range'), baRaf = 0;
+    var baSet = function (v) { ba.style.setProperty('--pos', v + '%'); };
+    var baStop = function () { cancelAnimationFrame(baRaf); baRaf = 0; };
+    var baEase = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var baIntro = function () {
+      baStop(); baRange.value = 50;
+      if (slideStill.matches || !window.matchMedia('(min-width:64em)').matches) { baSet(50); return; }
+      baSet(100);
+
+      var legs = [[500, 100, 100], [1400, 100, 0], [400, 0, 0], [900, 0, 50]], leg = 0, t0 = 0;
+      var img = modal.querySelector('.qm-ba-after img');
+      var go = function () {
+        var step = function (now) {
+          if (!t0) t0 = now;
+          var L = legs[leg], k = Math.min(1, (now - t0) / L[0]);
+          baSet(L[1] + (L[2] - L[1]) * baEase(k));
+          if (k < 1) { baRaf = requestAnimationFrame(step); return; }
+          leg++; t0 = now;
+          if (leg < legs.length) baRaf = requestAnimationFrame(step); else baRaf = 0;
+        };
+        baRaf = requestAnimationFrame(step);
+      };
+      (img.decode ? img.decode() : Promise.resolve()).then(go, go);
+    };
+    baRange.addEventListener('input', function () { baStop(); baSet(baRange.value); });
+    baRange.addEventListener('pointerdown', baStop);
+
+    var openQuote = function () {
+      if (modal.open) return;
+      reset();
+
+      modal.querySelectorAll('.qm-ba img').forEach(function (img) { img.loading = 'eager'; });
+      modal.showModal();
+      baIntro();
+      document.documentElement.classList.add('qm-open');
+      if (window.lenioLenis) window.lenioLenis.stop();
+      qForm.elements.first_name.focus();
+    };
+    modal.addEventListener('close', function () {
+      clearTimeout(qTimer); baStop();
+      document.documentElement.classList.remove('qm-open');
+      if (window.lenioLenis) window.lenioLenis.start();
+    });
+    modal.querySelector('.qm-close').addEventListener('click', function () { modal.close(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a || modal.contains(a) || a.textContent.trim() !== 'Request a Quote' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); e.stopPropagation();
+      if (btn && btn.getAttribute('aria-expanded') === 'true') setMenu(false);
+      openQuote();
+    }, true);
   }
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
