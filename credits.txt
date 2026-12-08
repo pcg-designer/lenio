@@ -8,3 +8,9 @@ Icons (SVG Repo, https://www.svgrepo.com/):
   "AS IS", WITHOUT WARRANTY OF ANY KIND.
 - Envelope, by pixelbazaar (Responsive Solid Icons). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - WhatsApp logo variant and Map pin. SVG Repo License.
+- Social icons on the contact page, from SVG Repo:
+  YouTube (Company Logo Icons), Logo License, https://www.svgrepo.com/svg/494365/youtube
+  Facebook (Instructure UI Filled Interface Icons), MIT License, https://www.svgrepo.com/svg/501192/facebook
+  Instagram (Shopicons Filled Interface Icons), MIT License, https://www.svgrepo.com/svg/453954/instagram
+  LinkedIn (Pictonic Logo Icons), CC BY 4.0, https://www.svgrepo.com/svg/508852/linkedin
+  X: drawn for this site.
