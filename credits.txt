@@ -6,7 +6,7 @@ Icons (SVG Repo, https://www.svgrepo.com/):
   documentation files, to deal in the Software without restriction, subject to the above copyright notice and this
   permission notice being included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED
   "AS IS", WITHOUT WARRANTY OF ANY KIND.
-- Envelope, by pixelbazaar (Responsive Solid Icons). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Envelope: drawn for this site (10 Dec 2026), replacing the pixelbazaar icon that needed a visible CC BY credit.
 - WhatsApp logo variant and Map pin. SVG Repo License.
 - Social icons on the contact page, from SVG Repo:
   YouTube (Company Logo Icons), Logo License, https://www.svgrepo.com/svg/494365/youtube
